@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ankara Burger League</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--tile:#fff;--shade:#eef1f3;--grout:#d5dade;--glint:#fff;--drop:#1d1a22;--bg:#fff;--card:#fff;--ink:#1d1a22;--mute:#736d7c;--line:#ece5da;--red:#ff4b2b;--yellow:#ffd23f}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(90deg,var(--grout) 0 3px,var(--glint) 3px 6px,#0000 6px) 0 0/72px 72px,linear-gradient(var(--grout) 0 3px,var(--glint) 3px 6px,#0000 6px) 0 0/72px 72px,linear-gradient(135deg,var(--tile) 55%,var(--shade)) 0 0/72px 72px;color:var(--ink);font:16px/1.45 "Space Grotesk",system-ui,sans-serif;padding:0 16px 56px;overflow-x:hidden}
+header,main{max-width:720px;margin:auto}
+header{text-align:center;padding:40px 0 24px}
+h1,.rank,.score,h2{font-family:"Pixelify Sans",monospace}
+h1{font-size:clamp(36px,9vw,64px);line-height:1.05;margin:14px 0 6px}
+header p{color:var(--mute)}
+#art{display:flex;justify-content:center;align-items:end;gap:18px}
+#art button{background:none;border:0;cursor:pointer;animation:bob 1.6s steps(3) infinite alternate}
+#art button:nth-child(2){animation-delay:-.6s}#art button:nth-child(3){animation-delay:-1.1s}
+@keyframes bob{to{transform:translateY(-9px)}}
+img{image-rendering:pixelated;display:block}
+#lang{display:inline-flex;margin-top:18px;border:2px solid var(--ink)}
+#lang button{font:inherit;font-size:14px;border:0;background:none;color:inherit;padding:5px 14px;cursor:pointer}
+#lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+input[type=search],select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);padding:9px;flex:1;min-width:160px}
+article{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:start;background:var(--card);border:2px solid var(--line);padding:16px;margin-top:14px;transition:transform .1s,box-shadow .1s}
+article:hover{border-color:var(--ink);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--yellow)}
+.rank{font-size:30px;text-align:center}.rank img{margin:0 auto 4px}
+h2{font-size:23px}.sub{color:var(--mute);font-size:14px}
+.score{font-size:28px;background:var(--red);color:#fff;padding:4px 10px;box-shadow:4px 4px 0 var(--drop)}
+details{grid-column:2/-1}summary{cursor:pointer;font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 45% 28px;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.bar{height:12px;position:relative;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--red)}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 2px),var(--card) calc(10% - 2px) 10%)}
+a{color:inherit}
+#pick,.empty{display:none;padding:14px;border:2px dashed var(--red);margin-bottom:12px}.empty{display:block;margin-top:14px}
+.deco{position:absolute;opacity:.35;pointer-events:none}
+.drop{position:fixed;top:-60px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+@media(max-width:1000px){.deco{display:none}}
+@media(prefers-reduced-motion:reduce){#art button,.drop{animation:none}.drop{display:none}}
+h1{font-family:"Tilt Neon",cursive;font-weight:400;display:inline-block;position:relative;max-width:100%;margin:24px 0 14px;padding:18px 34px;color:#fff0f7;background:#17101f;border:4px solid #33263f;border-radius:22px;box-shadow:0 10px 22px #0004;text-shadow:0 0 4px #fff,0 0 10px #ff2d95,0 0 22px #ff2d95,0 0 42px #ff2d95;animation:flicker 5s infinite}
+h1::before{content:"";position:absolute;inset:7px;border:3px solid #fff4bd;border-radius:14px;box-shadow:0 0 8px #ffc300,0 0 16px #ffc300,inset 0 0 8px #ffc300,inset 0 0 16px #ffc300;pointer-events:none}
+@keyframes flicker{0%,7%,11%,61%,65%,100%{opacity:1}9%,63%{text-shadow:0 0 3px #ff2d95}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+:root[data-theme=dark]{color-scheme:dark;--tile:#2e2f33;--shade:#242529;--grout:#141518;--glint:#3b3c41;--drop:#000;--bg:#1c1d20;--card:#232428;--ink:#f4f4f6;--mute:#a9a9b2;--line:#47484f}
+h1{box-shadow:8px 12px 0 #0002,0 20px 30px #0005}
+#art img{filter:drop-shadow(6px 7px 0 #0002) drop-shadow(0 12px 8px #0004)}
+:root[data-theme=dark] h1{box-shadow:8px 12px 0 #0007,0 20px 34px #000b,0 0 46px #ff2d9555}
+:root[data-theme=dark] #art img{filter:drop-shadow(6px 7px 0 #0008) drop-shadow(0 12px 10px #000c)}
+#theme{font:inherit;font-size:14px;margin:18px 0 0 10px;padding:5px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;vertical-align:top}
+</style>
+</head>
+<body>
+<header><div id="art"></div><h1 data-t="title">Ankara Burger League</h1><p data-t="tag"></p>
+<div id="lang" role="group" aria-label="Language / Dil"><button data-l="en">English</button><button data-l="tr">Türkçe</button></div><button id="theme" type="button"></button></header>
+<main>
+<label id="pick"><span data-t="pick"></span> <input type="file" id="file" accept=".csv"></label>
+<div class="tools">
+<input id="q" type="search" placeholder="Search name or district" aria-label="Search">
+<select id="sort" aria-label="Rank by"><option value="-1"></option></select>
+</div>
+<div id="list"></div>
+</main>
+<script>
+// To edit from your phone, replace this with a Google Sheets "Publish to web" CSV link
+const CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vRHKKJJZ_GdnwxqVA4So1OZvp5Pjnop3K8hYoMmqgwMTV6BYXlY4i8pe6ZA2jeMOEdIlk3LvGzNsS2R/pub?gid=63455995&single=true&output=csv';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let cats=[],places=[],problem='';
+const T={
+en:{loading:'Loading scores…',failed:'Couldn’t load the scores:',dark:'Dark',light:'Light',title:'Ankara Burger League',tag:'Every burger scored, ranked and argued over.',search:'Search name or district',overall:'Rank by overall score',by:'Rank by ',map:'Map',details:'Score breakdown',none:'No places found.',pick:'The browser can’t read places.csv on its own when this page is opened from your computer. Choose the file here:'},
+tr:{loading:'Puanlar yükleniyor…',failed:'Puanlar yüklenemedi:',dark:'Karanlık',light:'Aydınlık',title:'Ankara Burger Ligi',tag:'Her burger puanlandı, sıralandı ve tartışıldı.',search:'Mekân veya semt ara',overall:'Genel puana göre sırala',by:'Sırala: ',map:'Harita',details:'Puan dökümü',none:'Mekân bulunamadı.',pick:'Sayfa bilgisayarından açıldığında tarayıcı places.csv dosyasını kendisi okuyamaz. Dosyayı buradan seç:'}};
+const CAT_TR={'patty':'Köfte','bun':'Ekmek','sauce and toppings':'Sos ve malzemeler','fries':'Patates','price value':'Fiyat/performans','service':'Servis','atmosphere':'Ortam'};
+let lang=navigator.language.startsWith('tr')?'tr':'en';
+try{lang=localStorage.getItem('lang')||lang}catch{}
+if(!T[lang])lang='en';
+// A column can carry its own translation: "Pickles | Turşu x1"
+function catName(c){const[en,tr]=c.name.split('|').map(v=>v.trim());return lang=='tr'?tr||CAT_TR[en.toLowerCase()]||en:en}
+function menu(){
+  const keep=$('sort').value;$('sort').length=1;$('sort').options[0].text=T[lang].overall;
+  cats.forEach((c,i)=>$('sort').add(new Option(T[lang].by+catName(c),i)));
+  $('sort').value=keep||'-1';
+}
+let dark=matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('theme');if(t)dark=t=='dark'}catch{}
+function paint(){
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('theme').textContent=dark?'☀️ '+T[lang].light:'🌙 '+T[lang].dark;
+}
+$('theme').onclick=()=>{dark=!dark;try{localStorage.setItem('theme',dark?'dark':'light')}catch{}paint()};
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.title=T[l].title;
+  try{localStorage.setItem('lang',l)}catch{}
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
+  document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.l==l));
+  $('q').placeholder=T[l].search;paint();menu();show();
+}
+
+function parse(text){
+  text=text.replace(/^\uFEFF/,'');
+  const head=text.split('\n')[0],sep=head.split(';').length>head.split(',').length?';':',';
+  const rows=[[]];let cell='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){if(c=='"'){if(text[i+1]=='"'){cell+=c;i++}else quoted=false}else cell+=c}
+    else if(c=='"'&&!cell)quoted=true;
+    else if(c==sep){rows.at(-1).push(cell);cell=''}
+    else if(c=='\n'){rows.at(-1).push(cell);cell='';rows.push([])}
+    else if(c!='\r')cell+=c;
+  }
+  rows.at(-1).push(cell);
+  return rows.filter(r=>r.some(v=>v.trim()));
+}
+
+// Any column header ending in x1, x2, x3... is a score category with that weight
+function load(buffer){
+  let text;
+  try{text=new TextDecoder('utf-8',{fatal:true}).decode(buffer)}
+  catch{text=new TextDecoder('windows-1254').decode(buffer)}
+  const [head=[],...rows]=parse(text);
+  if(!head.some(h=>h.trim().toLowerCase()=='name'))throw Error('no "Name" column. The data starts with: '+text.slice(0,80));
+  cats=head.map((h,i)=>{const m=h.trim().match(/^(.*?)\s*x(\d+)$/i);return m&&{i,name:m[1],w:+m[2]}}).filter(Boolean);
+  const col=(r,n)=>(r[head.findIndex(h=>h.trim().toLowerCase()==n)]||'').trim();
+  places=rows.map(r=>{
+    const scores=cats.map(c=>{const v=parseFloat((r[c.i]||'').replace(',','.'));return isNaN(v)?null:Math.max(0,Math.min(10,v))});
+    let sum=0,w=0;
+    scores.forEach((s,k)=>{if(s!==null){sum+=s*cats[k].w;w+=cats[k].w}});
+    return{name:col(r,'name'),district:col(r,'district'),price:col(r,'price tl'),notes:col(r,'notes'),notesTr:col(r,'notes tr'),map:col(r,'map link'),scores,total:w?sum/w:null};
+  }).filter(p=>p.name);
+  if(!places.length)throw Error('the sheet has column names but no places');
+  problem='';
+  menu();
+  show();
+}
+
+// 16-bit sprites: width, height, image
+const ART={burger:[48,40,'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAoCAYAAAC4h3lxAAADHUlEQVR42t1ZTWsTQRh+toRAhcQ2hFpCCCmEEEIOIh4keBOkh0IlJykexF9QChbpDxCpUDx4qiAeREoPC0KhIniTpQcRKUFCCLUsIaQlpLFBCyWkHnSms5uZndl0m2x8T5uZd955nnk/5iMaPJJ8InqmomeYDQ0eSsArwPpKSmlc4SnOvCSk9QtcFbCcUOVCRLRhAfeKiHYR4OH4lHSC8dtP6PfBxpLnRDQZeDvwcHwK4/G0cMxJtdybuB//tuWyE648okJCUwVPVtsCPlk4/97XHUmwclw99IyE1jf4f/Lp9RYA4M6jOakneCSu3V9zDDEZCU0VPI1ph/BRBW8nUfzecgwxJxJjbquFDJwqeFZy2QnH/FgtRIQbpaaStJclqrkAAJVSE8t6s8cTAZVJ3JBgy+bJ52eO/ccKZVW5CvFWnxU22XjAeGUzfzft2C8KG1Fi87ygfBY62FiiySYCRhdD0E9CRrYfsHPJdJU9wBOV0HIT5yp5AMDihcCgkvCyZAwjLhYPrKTD/kZL8OlNsQdmsxnuWL+1W5I4n4ieZd7cGKnQKT38CsNsaNQDu0aLq+i3dnvfGLk8BNf3RoLErtFCcH2PltGes9Db+DRm8tcHEgY/jG+uxzyo1uU7cT+GfVFGAWDmZQCIzQ4WRe2Duu49lXchNwaHLJazUD551dJZrLUBANubMaGBx4ttqpuLhc73nMQkyuaRpe/5i5DUDgCpnrH/k+aB41EiFwuhcCthMW43lk5MUl2WuL5jWuwUa22hnVdrAcffPJKOZyECqlhr01W0DybgST8ZR7xGQJN2QpBnR98x6ZwAUDaPuHrSw1z58Bc1wK4qAWIPLxY8Gcd6gm1nF8ZuJxcL9dgSCcEovBNHrzifsN+/m8b8Qh2nnS6CAXEEnna6AEB1WP3TThfbmzHML9QxdzOOrS9V6XxEGr87ln2A+6wiIzEssYMXltH1xaQvCZB3U1fPKpFMamAAm6WKEgnWC//XjYxcnFOZiKtVGZSQS70whEgYrRYivlxt3stcTwgZZkNb1psjAZ7rAdYTfiLg9b+bvpE/VTS+0VDrU+oAAAAASUVORK5CYII='],
+fries:[32,40,'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAoCAYAAACfKfiZAAABsElEQVR42mNgGGDASK5GKzmR/8j8Y4/eMNLNAVZyIv+PnilAEbM2mUCWI1goCr9H2xgYGBgYrh57QnbIsFAzqHGEzH98eljICOr/5IQMZVFAgoH0TQNQoB2RxnA0gjy9TFTzyqNt8JCiWQiQ61NYQsaWGFmISfnY0gODnBfJDsaWI1iISfnULiuIiwISfAoHMLUk6GEi2mBiDYcmxqsrZlE5ESIFpbaVDNViiIlhgMGoA5iIzv9UAuh2MCFLLJEQo7mPC1j4UByBEQVLJMQY7vsso7rF1yawMBSw8BGXDRUt9BgYFjEw3D9xiUFxC2UW38/6wHDmzQ/yywFYaChOEyDJYq4lPAyrJ8wjrVEKSweKFnoQy09cosj32Hw+4c8nlFpxcJYDMJ/DQoKWgOwmmeI+1NbPfScv6oUAqZZjE8OX8ikKAbhFpzxQJcx2MCju20ZySDChdzpiXrwi3XIkMWyhgysHjNaGJDsAHr9mOzAloWIUpQFiygIURyBjMrMiWVGAzSJyywGMbHjs0RvGGAYGgm0DfBYSUwcMmkSItyCitDYcEtmQkdjGI6UA1zANAN0/xe/rMZWDAAAAAElFTkSuQmCC'],
+drink:[28,40,'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAoCAYAAADt5povAAABH0lEQVR42mNgoDNgpKZhVnIi/2HsY4/eMNLU5VZyIv+RAbLlyIBpSAaplZzI/+VyknB+5KPnOIOU7j6kW9wNzTgkJe5ggAVXPqJGXsSWJxmRFc45cIkmwZjioAe3lBHdMk1FSapYcv3+c6yWshBSSG1A91TKBIvUFAc9mlmCEYcoKazrGpyfZiLKwMDAwDDrzGuChr64cA2ruMSyEJRUOjBBOmAWHnv0hpGhTItqhqMH59ANUlwJhmQLYakTllppUltYyYn8P/rwNckGnb+NWULluOgNkzgcWhYee/SG0VpelCbxNxqHNAEsuCSsV74muop6ceEWZjlKrg+pXdpQHKSklKODJ9FQWi9iqwdHswXWlDokfchIak+IGICvywYAacuVW14wp/IAAAAASUVORK5CYII='],
+crown:[20,14,'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAOCAYAAAAvxDzwAAAAvUlEQVR42mNgIBJYyYn8Z6CWYis5kf//T+j8x6cOLkdIMUwehrGpQzaDCSZ4dJUEhkut5ET+H10lgaIZXR26GiZsiokNL2wWsqDwVMIYjp5jYGC4s4rBOowBQzGyxbjkmXDZjsswQvJMxx69YbQOe8FAKbAOe8Fw7NEbRlQv31nFcD9PgIGBQYBBcdIHuDBEjIGgGF4vkwsYYbE1JYeFIoNypvxhOPboDSPVXUgbL5Oc+bGAY4/eMDIwMDAAALXTYH2LXUNbAAAAAElFTkSuQmCC']};
+function px(name,size){
+  const[w,h,src]=ART[name];
+  return`<img alt="" src="${src}" width="${w*size}" height="${h*size}">`;
+}
+function rain(name){
+  for(let i=0;i<24;i++){
+    const d=document.createElement('span');d.className='drop';d.innerHTML=px(name,1);
+    d.style.left=Math.random()*95+'vw';d.style.animationDuration=1.5+Math.random()*1.5+'s';
+    d.onanimationend=()=>d.remove();document.body.append(d);
+  }
+}
+for(const[name,size]of[['fries',3],['burger',3],['drink',3]]){
+  const b=document.createElement('button');b.setAttribute('aria-label',name);b.innerHTML=px(name,size);
+  b.onclick=()=>rain(name);$('art').append(b);
+}
+[['burger',4,8,180],['fries',86,4,380],['drink',8,0,620],['burger',88,5,820]].forEach(([n,left,,top])=>{
+  const d=document.createElement('div');d.className='deco';d.style.left=left+'%';d.style.top=top+'px';d.innerHTML=px(n,2);document.body.append(d);
+});
+
+function show(){
+  const by=+$('sort').value,q=$('q').value.toLocaleLowerCase('tr');
+  const val=p=>(by<0?p.total:p.scores[by])??-1;
+  let rank=0;
+  $('list').innerHTML=[...places].sort((a,b)=>val(b)-val(a)).map(p=>{
+    const n=val(p)<0?'–':++rank;
+    if(!(p.name+' '+p.district).toLocaleLowerCase('tr').includes(q))return'';
+    const link=/^https?:\/\//.test(p.map)?p.map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.district+' Ankara');
+    return`<article><div class="rank">${n===1?px('crown',2):''}${n}</div><div><h2>${esc(p.name)}</h2>
+    <div class="sub">${esc(p.district)}${p.price?', '+esc(p.price)+' TL':''} <a href="${esc(link)}" target="_blank" rel="noopener">${T[lang].map}</a></div>
+    <div>${esc(lang=='tr'&&p.notesTr||p.notes)}</div></div>
+    <div class="score">${val(p)<0?'?':val(p).toLocaleString(lang,{minimumFractionDigits:1,maximumFractionDigits:1})}</div>
+    ${p.total===null?'':`<details><summary>${T[lang].details}</summary>${cats.map((c,i)=>`<div class="row"><span>${esc(catName(c))} (×${c.w})</span><span class="bar"><i style="width:${(p.scores[i]||0)*10}%"></i></span><b>${p.scores[i]??'–'}</b></div>`).join('')}</details>`}</article>`;
+  }).join('')||`<p class="empty">${places.length?T[lang].none:problem?T[lang].failed+' '+esc(problem):T[lang].loading}</p>`;
+}
+
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(lang);
+$('q').oninput=$('sort').onchange=show;
+function fail(e){
+  problem=e.message;
+  if(location.protocol=='file:')$('pick').style.display='block';
+  show();
+}
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)try{load(await f.arrayBuffer());$('pick').style.display='none'}catch(x){fail(x)}};
+fetch(CSV_URL,{cache:'no-store',signal:AbortSignal.timeout(15000)})
+  .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer()})
+  .then(load)
+  .catch(fail);
+</script>
+</body>
+</html>
