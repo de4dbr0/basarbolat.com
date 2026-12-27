@@ -1,0 +1,2023 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankara Coffee League</title>
+  <meta name="description" content="Minimalist, data-driven specialty coffee rankings across Ankara." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS: OAT MILK & PASTEL CAFÉ (LIGHT) + ICED MOCHA (DARK)
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #FBF8F3;
+      --dot: #E3D8CA;
+      --card: #FFFFFF;
+      --card-soft: #FAF5EE;
+      --border: #ECE3D8;
+      --border-hover: #D9CBB9;
+      --ink: #2B211D;
+      --muted: #7C6D65;
+      --shadow: 0 8px 24px rgba(43, 33, 29, 0.05);
+      --shadow-hover: 0 12px 28px rgba(43, 33, 29, 0.09);
+
+      /* Playful Pastel Palette */
+      --gold-bg: #FFF1BE;    --gold-ink: #7A5600;
+      --matcha-bg: #D9F2DF;  --matcha-ink: #245B38;
+      --peach-bg: #FFE2D1;   --peach-ink: #943F1B;
+      --lav-bg: #EAE2FF;     --lav-ink: #4F388C;
+      --berry-bg: #FFE0EA;   --berry-ink: #912A4A;
+      --sky-bg: #DDF0FF;     --sky-ink: #1F5A8A;
+      --oat-bg: #F3ECE2;     --oat-ink: #63534A;
+      --shelf-top: #E8D5C0;  --shelf-lip: #D4BC9F;
+      --leaf-light: #78B388; --leaf-deep: #528C66;
+      --clay-pot: #F3C5AE;   --clay-rim: #D99B7E;
+
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #1A1614;
+      --dot: #2E2622;
+      --card: #241F1C;
+      --card-soft: #2C2622;
+      --border: #362E29;
+      --border-hover: #4F423B;
+      --ink: #F4ECE4;
+      --muted: #B0A196;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
+
+      --gold-bg: #3D3115;    --gold-ink: #FFE48A;
+      --matcha-bg: #1B3624;  --matcha-ink: #A9E8BC;
+      --peach-bg: #3E2419;   --peach-ink: #FFC4A3;
+      --lav-bg: #2B2242;     --lav-ink: #D4C4FF;
+      --berry-bg: #3F1D2B;   --berry-ink: #FFB8D0;
+      --sky-bg: #193042;     --sky-ink: #B3DCFF;
+      --oat-bg: #312924;     --oat-ink: #D2C3B8;
+      --shelf-top: #4B3A2E;  --shelf-lip: #36281F;
+      --leaf-light: #5C946C; --leaf-deep: #3E6B4B;
+      --clay-pot: #B87B5E;   --clay-rim: #965F46;
+    }
+
+    /* Cozy Candlelight Warm Glow Tint (Zero Blur, Pure Warm Overlay) */
+    body.warm-glow {
+      background-color: #FAF1E2;
+    }
+    :root[data-theme="dark"] body.warm-glow {
+      background-color: #211914;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      /* Pure CSS dot-grid: 0% CPU overhead, zero blur */
+      background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+      transition: background-color 0.35s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==========================================================================
+       2. MINIMAL TOP NAVIGATION BAR (ZERO BACKDROP-FILTER)
+       ========================================================================== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0 8px;
+      gap: 12px;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: transform 0.18s var(--ease), border-color 0.18s ease, color 0.18s ease;
+    }
+    .home-link:hover {
+      color: var(--ink);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .pill-switch button {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      color: var(--muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .pill-switch button[aria-pressed="true"] {
+      background: var(--peach-bg);
+      color: var(--peach-ink);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      transition: transform 0.18s var(--ease), border-color 0.18s ease;
+    }
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
+    }
+
+    .water-badge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--matcha-bg);
+      color: var(--matcha-ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(36, 91, 56, 0.18);
+    }
+    .water-badge.show { display: inline-flex; }
+
+    /* ==========================================================================
+       2B. HANGING POTHOS VINES & WIDE-SCREEN BOTANICAL SIDE SPRIGS
+       ========================================================================== */
+    .hanging-vine {
+      position: fixed;
+      top: -6px;
+      z-index: 2;
+      pointer-events: none;
+      transform-origin: top center;
+      animation: vine-sway 7s ease-in-out infinite alternate;
+      opacity: 0.88;
+    }
+    .hanging-vine.left { left: -6px; }
+    .hanging-vine.right { right: -6px; animation-delay: -3.2s; }
+
+    @keyframes vine-sway {
+      0% { transform: rotate(-1.5deg); }
+      100% { transform: rotate(1.5deg); }
+    }
+
+    .side-sprig {
+      display: none;
+      position: fixed;
+      top: 42%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+    .side-sprig.left { left: -8px; }
+    .side-sprig.right { right: -8px; transform: scaleX(-1); }
+
+    @media (min-width: 1024px) {
+      .side-sprig { display: block; }
+    }
+    @media (max-width: 560px) {
+      .hanging-vine { width: 82px; opacity: 0.65; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hanging-vine, .steam-path, .candle-flame { animation: none !important; }
+    }
+
+    /* ==========================================================================
+       3. HERO HEADER & COZY WINDOWSILL SHELF MASCOTS
+       ========================================================================== */
+    .hero {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 18px 0 22px;
+    }
+
+    .shelf-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+
+    .mascot-row {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 14px;
+      margin-bottom: -4px;
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 520px) {
+      .mascot-row { gap: 16px; padding: 0 22px; }
+    }
+
+    .oak-shelf {
+      width: 100%;
+      min-width: 280px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--shelf-top);
+      border-bottom: 4px solid var(--shelf-lip);
+      box-shadow: 0 6px 14px rgba(43, 33, 29, 0.08);
+      position: relative;
+      z-index: 1;
+    }
+
+    .mascot-btn {
+      position: relative;
+      padding: 4px;
+      border-radius: 16px;
+      transition: transform 0.22s var(--ease);
+    }
+    .mascot-btn:hover { transform: translateY(-4px); }
+    .mascot-btn.bouncing {
+      animation: mascot-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Hidden flower buds that bloom after 3 taps */
+    .flower-bud {
+      opacity: 0;
+      transform: scale(0.2);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mascot-btn.bloomed .flower-bud {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Cozy Candle Flame & Glow Aura */
+    .candle-aura {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    body.warm-glow .candle-aura {
+      opacity: 0.72;
+    }
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flame-flicker 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes flame-flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.08, 1.14) rotate(3deg); }
+    }
+
+    .mascot-row {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .mascot-btn {
+      position: relative;
+      padding: 6px;
+      border-radius: 18px;
+      transition: transform 0.22s var(--ease);
+    }
+    .mascot-btn:hover { transform: translateY(-4px); }
+    .mascot-btn.bouncing {
+      animation: mascot-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes mascot-pop {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.18, 0.9) translateY(-10px); }
+      70% { transform: scale(0.95, 1.06) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Gentle rising V60 steam */
+    .steam-path {
+      animation: steam-rise 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .steam-path.s2 { animation-delay: 0.75s; }
+    @keyframes steam-rise {
+      0%, 100% { transform: translateY(2px); opacity: 0.35; }
+      50% { transform: translateY(-4px); opacity: 0.9; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 6.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(0.94rem, 2.2vw, 1.05rem);
+      max-width: 48ch;
+      margin: 0 auto;
+    }
+
+    /* Pure CSS Mascot Burst Particles */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 900;
+      font-size: 14px;
+      will-change: transform, opacity;
+      animation: particle-fly 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes particle-fly {
+      0% { transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--tx), var(--ty), 0) scale(1.1) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       4. DYNAMIC MINI STATS STRIP & PREVIEW BANNER
+       ========================================================================== */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 600px) {
+      .stats-strip { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .stat-pill.s-gold .stat-value { color: var(--gold-ink); }
+    .stat-pill.s-matcha .stat-value { color: var(--matcha-ink); }
+    .stat-pill.s-lav .stat-value { color: var(--lav-ink); }
+    .stat-pill.s-peach .stat-value { color: var(--peach-ink); }
+
+    .info-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: var(--sky-bg);
+      color: var(--sky-ink);
+      border: 1px solid rgba(31, 90, 138, 0.16);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .info-banner.show { display: flex; }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .icon-close {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      color: inherit;
+      opacity: 0.75;
+    }
+    .icon-close:hover { opacity: 1; background: rgba(0, 0, 0, 0.06); }
+
+    /* ==========================================================================
+       5. TOP 3 PASTEL PODIUM
+       ========================================================================== */
+    .podium-wrap {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: end;
+    }
+    .podium-wrap.show { display: grid; }
+    @media (min-width: 640px) {
+      .podium-wrap { grid-template-columns: 1fr 1.12fr 1fr; gap: 14px; }
+    }
+
+    .podium-card {
+      position: relative;
+      text-align: center;
+      padding: 18px 14px 16px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .podium-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .podium-card.p1 {
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border-color: rgba(122, 86, 0, 0.2);
+      padding-top: 22px;
+      padding-bottom: 22px;
+      order: -1;
+    }
+    @media (min-width: 640px) {
+      .podium-card.p1 { order: 0; transform: translateY(-6px); }
+      .podium-card.p1:hover { transform: translateY(-10px); }
+    }
+
+    .podium-card.p2 {
+      background: var(--matcha-bg);
+      color: var(--matcha-ink);
+      border-color: rgba(36, 91, 56, 0.18);
+    }
+
+    .podium-card.p3 {
+      background: var(--peach-bg);
+      color: var(--peach-ink);
+      border-color: rgba(148, 63, 27, 0.18);
+    }
+
+    .podium-rank {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.85;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .podium-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .podium-dist {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .podium-laurel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sprig-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 6px 0 18px;
+      color: var(--leaf-light);
+      opacity: 0.75;
+    }
+    .sprig-divider::before,
+    .sprig-divider::after {
+      content: '';
+      height: 1px;
+      width: 64px;
+      background: var(--border);
+    }
+
+    .plant-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translate3d(-50%, 16px, 0);
+      z-index: 920;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--matcha-bg);
+      color: var(--matcha-ink);
+      border: 1px solid rgba(36, 91, 56, 0.22);
+      box-shadow: var(--shadow-hover);
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+    .plant-toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    /* ==========================================================================
+       6. TOOLBAR, DISTRICT PILLS & RANDOM BREW BANNER
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      flex: 1 1 220px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 0.92rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+    .search-box input:focus { border-color: var(--lav-ink); }
+
+    .sort-select {
+      flex: 0 1 215px;
+      padding: 11px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .random-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--peach-bg);
+      color: var(--peach-ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid rgba(148, 63, 27, 0.16);
+      transition: transform 0.18s var(--ease);
+    }
+    .random-btn:hover { transform: translateY(-2px); }
+    .random-btn:active { transform: translateY(0); }
+
+    /* Horizontally scrollable District Filter Pills */
+    .district-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .district-strip::-webkit-scrollbar { display: none; }
+
+    .dist-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .dist-pill .cnt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--oat-bg);
+      color: var(--oat-ink);
+    }
+    .dist-pill.active {
+      background: var(--lav-bg);
+      color: var(--lav-ink);
+      border-color: rgba(79, 56, 140, 0.25);
+    }
+    .dist-pill.active .cnt {
+      background: var(--card);
+      color: var(--lav-ink);
+    }
+
+    /* Random Brew Result Banner */
+    .random-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      border-radius: 18px;
+      background: var(--berry-bg);
+      color: var(--berry-ink);
+      border: 1px solid rgba(145, 42, 74, 0.18);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .random-banner.show { display: flex; }
+
+    /* ==========================================================================
+       7. MINIMALIST CAFÉ RANKING CARDS
+       ========================================================================== */
+    .cafe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cafe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cafe-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+    }
+    .cafe-card.pulse-highlight {
+      animation: pastel-pulse 1.6s ease;
+    }
+    @keyframes pastel-pulse {
+      0%, 100% { box-shadow: var(--shadow); border-color: var(--border); }
+      30%, 70% { box-shadow: 0 0 0 4px var(--berry-bg), var(--shadow-hover); border-color: var(--berry-ink); }
+    }
+
+    .card-main {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .rank-badge {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 8px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: var(--oat-bg);
+      color: var(--oat-ink);
+    }
+    .rank-badge.r1 { background: var(--gold-bg); color: var(--gold-ink); }
+    .rank-badge.r2 { background: var(--matcha-bg); color: var(--matcha-ink); }
+    .rank-badge.r3 { background: var(--peach-bg); color: var(--peach-ink); }
+
+    .cafe-info { min-width: 0; }
+
+    .cafe-name {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .cafe-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .tag-dist { background: var(--lav-bg); color: var(--lav-ink); }
+    .tag-price {
+      background: var(--oat-bg);
+      color: var(--oat-ink);
+      font-family: var(--font-mono);
+    }
+
+    .cafe-notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .score-pill {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 14px;
+      min-width: 64px;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .score-high { background: var(--matcha-bg); color: var(--matcha-ink); }
+    .score-mid  { background: var(--gold-bg); color: var(--gold-ink); }
+    .score-low  { background: var(--peach-bg); color: var(--peach-ink); }
+    .score-none { background: var(--oat-bg); color: var(--oat-ink); }
+
+    .map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--sky-bg);
+      color: var(--sky-ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: transform 0.16s var(--ease);
+    }
+    .map-pill:hover { transform: translateY(-1px); }
+
+    /* Expandable Score Breakdown */
+    .breakdown {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .breakdown summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      user-select: none;
+    }
+    .breakdown summary::-webkit-details-marker { display: none; }
+    .breakdown summary .chev {
+      display: inline-block;
+      transition: transform 0.2s var(--ease);
+    }
+    .breakdown[open] summary .chev { transform: rotate(90deg); }
+
+    .breakdown-grid {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .b-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 1.1fr) 1fr 38px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .b-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 500;
+      min-width: 0;
+    }
+    .b-weight {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--oat-bg);
+      color: var(--oat-ink);
+      flex-shrink: 0;
+    }
+
+    .b-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .b-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s var(--ease);
+    }
+    .b-fill.high { background: #7ED39B; }
+    .b-fill.mid  { background: #F5CE62; }
+    .b-fill.low  { background: #F7A782; }
+
+    .b-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border-hover);
+      border-radius: var(--radius-card);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       8. FOOTER & DRAG-AND-DROP CSV OVERLAY
+       ========================================================================== */
+    .footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .load-csv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: transform 0.16s var(--ease), border-color 0.16s ease;
+    }
+    .load-csv-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
+    }
+
+    .drop-overlay {
+      display: none;
+      position: fixed;
+      inset: 14px;
+      z-index: 950;
+      border-radius: 26px;
+      border: 3px dashed var(--lav-ink);
+      background: rgba(234, 226, 255, 0.88);
+      color: var(--lav-ink);
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    :root[data-theme="dark"] .drop-overlay {
+      background: rgba(43, 34, 66, 0.9);
+    }
+    .drop-overlay.show { display: flex; }
+
+    @media (max-width: 520px) {
+      .card-main {
+        grid-template-columns: auto 1fr;
+      }
+      .card-right {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 6px;
+      }
+      .b-row {
+        grid-template-columns: minmax(95px, 1fr) 1fr 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-page Drag-and-Drop CSV Overlay -->
+  <div class="drop-overlay" id="drop-overlay" data-i18n="drop_hint">Drop your places.csv file here ☕</div>
+
+  <!-- Ephemeral Plant Care Toast -->
+  <div class="plant-toast" id="plant-toast" role="status" aria-live="polite"></div>
+
+  <!-- Hanging Pastel Pothos Vines (Top Corners) -->
+  <svg class="hanging-vine left" width="124" height="140" viewBox="0 0 124 140" fill="none" aria-hidden="true">
+    <path d="M18 -4C22 34 32 68 58 112" stroke="#528C66" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M46 -4C48 26 62 54 88 78" stroke="#78B388" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 28C10 26 4 38 14 46C22 50 28 38 24 28Z" fill="#78B388"/>
+    <path d="M36 52C50 48 56 60 44 68C36 72 32 60 36 52Z" fill="#A6D9B5"/>
+    <path d="M44 82C30 82 26 94 36 102C44 106 50 92 44 82Z" fill="#528C66"/>
+    <path d="M58 110C68 106 74 118 64 126C56 130 52 118 58 110Z" fill="#78B388"/>
+    <path d="M62 34C74 28 82 40 72 48C64 52 58 42 62 34Z" fill="#A6D9B5"/>
+    <path d="M84 74C96 68 104 80 94 88C86 92 80 82 84 74Z" fill="#78B388"/>
+  </svg>
+
+  <svg class="hanging-vine right" width="124" height="140" viewBox="0 0 124 140" fill="none" aria-hidden="true">
+    <path d="M106 -4C102 34 92 68 66 112" stroke="#528C66" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M78 -4C76 26 62 54 36 78" stroke="#78B388" stroke-width="2" stroke-linecap="round"/>
+    <path d="M100 28C114 26 120 38 110 46C102 50 96 38 100 28Z" fill="#78B388"/>
+    <path d="M88 52C74 48 68 60 80 68C88 72 92 60 88 52Z" fill="#A6D9B5"/>
+    <path d="M80 82C94 82 98 94 88 102C80 106 74 92 80 82Z" fill="#528C66"/>
+    <path d="M66 110C56 106 50 118 60 126C68 130 72 118 66 110Z" fill="#78B388"/>
+    <path d="M62 34C50 28 42 40 52 48C60 52 66 42 62 34Z" fill="#A6D9B5"/>
+    <path d="M40 74C28 68 20 80 30 88C38 92 44 82 40 74Z" fill="#78B388"/>
+  </svg>
+
+  <!-- Subtle Botanical Side Sprigs (Wide Screens >= 1024px) -->
+  <svg class="side-sprig left" width="92" height="200" viewBox="0 0 92 200" fill="none" aria-hidden="true">
+    <path d="M4 190C24 140 36 86 58 14" stroke="#528C66" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="36" cy="48" rx="14" ry="8" transform="rotate(-32 36 48)" fill="#78B388"/>
+    <ellipse cx="62" cy="68" rx="14" ry="8" transform="rotate(24 62 68)" fill="#A6D9B5"/>
+    <ellipse cx="26" cy="102" rx="15" ry="9" transform="rotate(-28 26 102)" fill="#78B388"/>
+    <ellipse cx="52" cy="126" rx="15" ry="9" transform="rotate(22 52 126)" fill="#528C66"/>
+    <circle cx="48" cy="92" r="5" fill="#E88D72"/>
+    <circle cx="38" cy="148" r="5" fill="#E88D72"/>
+  </svg>
+
+  <svg class="side-sprig right" width="92" height="200" viewBox="0 0 92 200" fill="none" aria-hidden="true">
+    <path d="M4 190C24 140 36 86 58 14" stroke="#528C66" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="36" cy="48" rx="14" ry="8" transform="rotate(-32 36 48)" fill="#78B388"/>
+    <ellipse cx="62" cy="68" rx="14" ry="8" transform="rotate(24 62 68)" fill="#A6D9B5"/>
+    <ellipse cx="26" cy="102" rx="15" ry="9" transform="rotate(-28 26 102)" fill="#78B388"/>
+    <ellipse cx="52" cy="126" rx="15" ry="9" transform="rotate(22 52 126)" fill="#528C66"/>
+    <circle cx="48" cy="92" r="5" fill="#E88D72"/>
+    <circle cx="38" cy="148" r="5" fill="#E88D72"/>
+  </svg>
+
+  <div class="container">
+    <!-- 1. Minimal Top Navigation -->
+    <nav class="topbar">
+      <a href="/" class="home-link" data-i18n="nav_home">← Home</a>
+      <div class="topbar-right">
+        <span class="water-badge" id="water-badge" title="Plants watered">🪴 <span id="water-count">0</span></span>
+        <div class="pill-switch" role="group" aria-label="Language">
+          <button type="button" id="btn-en" aria-pressed="true">EN</button>
+          <button type="button" id="btn-tr" aria-pressed="false">TR</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
+      </div>
+    </nav>
+
+    <!-- 2. Hero Header + Cozy Café Windowsill Shelf -->
+    <header class="hero">
+      <div class="shelf-wrap">
+        <div class="mascot-row">
+          <!-- 1. Terracotta Potted Monstera Plant -->
+          <button type="button" class="mascot-btn" data-mascot="monstera" data-plant="true" aria-label="Potted Monstera Plant">
+            <svg width="56" height="60" viewBox="0 0 56 60" fill="none">
+              <path d="M28 36V22" stroke="#528C66" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M28 32L18 22" stroke="#528C66" stroke-width="2" stroke-linecap="round"/>
+              <path d="M28 32L38 20" stroke="#528C66" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 12C10 12 7 20 13 26C19 30 25 24 23 16C22 13 20 12 18 12Z" fill="#78B388" stroke="#2B211D" stroke-width="1.9"/>
+              <path d="M39 10C47 11 49 20 43 26C37 30 31 24 33 16C34 12 36 10 39 10Z" fill="#528C66" stroke="#2B211D" stroke-width="1.9"/>
+              <path d="M28 8C21 9 20 19 28 24C36 19 35 9 28 8Z" fill="#A6D9B5" stroke="#2B211D" stroke-width="1.9"/>
+              <!-- Pink Flower Bud (blooms after 3 taps) -->
+              <g class="flower-bud">
+                <circle cx="28" cy="11" r="4.5" fill="#FF9EBC" stroke="#2B211D" stroke-width="1.5"/>
+                <circle cx="28" cy="11" r="1.6" fill="#FFF0B8"/>
+              </g>
+              <rect x="16" y="34" width="24" height="6" rx="2.5" fill="#D99B7E" stroke="#2B211D" stroke-width="2"/>
+              <path d="M18 40H38L35 55C34.7 56.5 33.5 57.5 32 57.5H24C22.5 57.5 21.3 56.5 21 55L18 40Z" fill="#F3C5AE" stroke="#2B211D" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- 2. Ceramic V60 Pour-Over Dripper -->
+          <button type="button" class="mascot-btn" data-mascot="v60" aria-label="V60 Pour-over">
+            <svg width="52" height="58" viewBox="0 0 56 58" fill="none">
+              <path class="steam-path" d="M22 12C20 8 24 6 22 2" stroke="#C7B299" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="steam-path s2" d="M33 13C31 9 35 7 33 3" stroke="#C7B299" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M12 18H44L33 37H23L12 18Z" fill="#FFE2D1" stroke="#2B211D" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M41 21C46 21 47 28 41 29" stroke="#2B211D" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="17" y="37" width="22" height="15" rx="6" fill="#DDF0FF" stroke="#2B211D" stroke-width="2.2"/>
+              <path d="M19 45H37C37 49 34 51 28 51C22 51 19 49 19 45Z" fill="#8C583A"/>
+              <circle cx="25" cy="26" r="1.5" fill="#2B211D"/>
+              <circle cx="31" cy="26" r="1.5" fill="#2B211D"/>
+              <path d="M26 29.5C27 31 29 31 30 29.5" stroke="#2B211D" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <!-- 3. Smiling Ceramic Espresso Cup -->
+          <button type="button" class="mascot-btn" data-mascot="espresso" aria-label="Espresso Cup">
+            <svg width="58" height="54" viewBox="0 0 62 56" fill="none">
+              <ellipse cx="29" cy="48" rx="22" ry="5" fill="#EAE2FF" stroke="#2B211D" stroke-width="2.2"/>
+              <path d="M14 22H44V35C44 42 37.5 46 29 46C20.5 46 14 42 14 35V22Z" fill="#FFF1BE" stroke="#2B211D" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M44 26H48C51.5 26 53 28.5 53 31.5C53 34.5 51.5 37 48 37H44" stroke="#2B211D" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="29" cy="22" rx="15" ry="4" fill="#6F432A" stroke="#2B211D" stroke-width="2.2"/>
+              <circle cx="24" cy="33" r="1.7" fill="#2B211D"/>
+              <circle cx="34" cy="33" r="1.7" fill="#2B211D"/>
+              <circle cx="21" cy="36" r="2.2" fill="#FFB5C8" opacity="0.8"/>
+              <circle cx="37" cy="36" r="2.2" fill="#FFB5C8" opacity="0.8"/>
+              <path d="M26.5 36.5C27.8 38.2 30.2 38.2 31.5 36.5" stroke="#2B211D" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <!-- 4. Stacked Pastel Books + Glowing Café Candle -->
+          <button type="button" class="mascot-btn" data-mascot="candle" aria-label="Toggle Cozy Candlelight Glow">
+            <svg width="54" height="58" viewBox="0 0 54 58" fill="none">
+              <circle class="candle-aura" cx="27" cy="14" r="13" fill="#FFE48A"/>
+              <path class="candle-flame" d="M27 7C24 12 24 16 27 18C30 16 30 12 27 7Z" fill="#FFB84D" stroke="#2B211D" stroke-width="1.5"/>
+              <rect x="20" y="19" width="14" height="16" rx="3" fill="#FFF8EB" stroke="#2B211D" stroke-width="2"/>
+              <rect x="11" y="35" width="32" height="9" rx="3" fill="#FFE0E9" stroke="#2B211D" stroke-width="2"/>
+              <rect x="7" y="44" width="40" height="10" rx="3" fill="#DDF0FF" stroke="#2B211D" stroke-width="2"/>
+              <line x1="15" y1="49" x2="39" y2="49" stroke="#2B211D" stroke-width="1.4" opacity="0.35"/>
+            </svg>
+          </button>
+
+          <!-- 5. Mini Terracotta Succulent / String-of-Pearls Pot -->
+          <button type="button" class="mascot-btn" data-mascot="succulent" data-plant="true" aria-label="Mini Succulent Pot">
+            <svg width="48" height="54" viewBox="0 0 48 54" fill="none">
+              <ellipse cx="24" cy="24" rx="11" ry="9" fill="#78B388" stroke="#2B211D" stroke-width="1.9"/>
+              <ellipse cx="16" cy="26" rx="7" ry="6" fill="#A6D9B5" stroke="#2B211D" stroke-width="1.8"/>
+              <ellipse cx="32" cy="26" rx="7" ry="6" fill="#A6D9B5" stroke="#2B211D" stroke-width="1.8"/>
+              <g class="flower-bud">
+                <circle cx="24" cy="15" r="4" fill="#EAE2FF" stroke="#2B211D" stroke-width="1.5"/>
+                <circle cx="24" cy="15" r="1.4" fill="#FFB84D"/>
+              </g>
+              <rect x="11" y="31" width="26" height="5.5" rx="2.5" fill="#D99B7E" stroke="#2B211D" stroke-width="1.9"/>
+              <path d="M13 36.5H35L32.5 49C32.2 50.4 31 51.5 29.5 51.5H18.5C17 51.5 15.8 50.4 15.5 49L13 36.5Z" fill="#F3C5AE" stroke="#2B211D" stroke-width="1.9" stroke-linejoin="round"/>
+              <!-- Trailing pearls -->
+              <circle cx="35" cy="40" r="2.6" fill="#78B388" stroke="#2B211D" stroke-width="1.3"/>
+              <circle cx="38" cy="45" r="2.3" fill="#A6D9B5" stroke="#2B211D" stroke-width="1.3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="oak-shelf" aria-hidden="true"></div>
+      </div>
+
+      <h1 data-i18n="title">Ankara Coffee League</h1>
+      <p class="hero-sub" data-i18n="subtitle">Every cup scored, ranked, and lovingly argued over.</p>
+    </header>
+
+    <!-- 3. Dynamic Mini Stats Strip -->
+    <section class="stats-strip" aria-label="League Statistics">
+      <div class="stat-pill s-lav">
+        <span class="stat-label" data-i18n="stat_total">Cafés Rated</span>
+        <span class="stat-value" id="st-total">0</span>
+      </div>
+      <div class="stat-pill s-gold">
+        <span class="stat-label" data-i18n="stat_top">Highest Score</span>
+        <span class="stat-value" id="st-top">–</span>
+      </div>
+      <div class="stat-pill s-matcha">
+        <span class="stat-label" data-i18n="stat_avg">Average Score</span>
+        <span class="stat-value" id="st-avg">–</span>
+      </div>
+      <div class="stat-pill s-peach">
+        <span class="stat-label" data-i18n="stat_price">Avg Cup Price</span>
+        <span class="stat-value" id="st-price">–</span>
+      </div>
+    </section>
+
+    <!-- Preview / Offline Info Banner -->
+    <div class="info-banner" id="preview-banner" role="status">
+      <span id="preview-banner-text"></span>
+      <div class="banner-actions">
+        <button type="button" class="mini-btn" id="banner-load-btn" data-i18n="btn_load_csv">📄 Load CSV</button>
+        <button type="button" class="icon-close" id="banner-close" aria-label="Dismiss">×</button>
+      </div>
+    </div>
+
+    <!-- 4. Top 3 Pastel Podium -->
+    <section class="podium-wrap" id="podium" aria-label="Top 3 Podium"></section>
+
+    <!-- Minimalist Botanical Coffee-Leaf Divider -->
+    <div class="sprig-divider" aria-hidden="true">
+      <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+        <path d="M13 12C13 6 7 2 2 2C2 8 7 12 13 12Z" fill="currentColor"/>
+        <path d="M13 12C13 6 19 2 24 2C24 8 19 12 13 12Z" fill="currentColor" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <!-- 5. Toolbar: Search, Sort & Random Brew -->
+    <section class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="search-input" autocomplete="off" placeholder="Search café, district, or notes..." />
+      </div>
+      <select id="sort-select" class="sort-select" aria-label="Sort by"></select>
+      <button type="button" class="random-btn" id="random-btn" data-i18n="btn_random">🎲 Random Brew</button>
+    </section>
+
+    <!-- District Filter Pills -->
+    <div class="district-strip" id="district-strip" role="tablist" aria-label="Filter by district"></div>
+
+    <!-- Random Brew Winner Banner -->
+    <div class="random-banner" id="random-banner" role="status">
+      <span id="random-banner-text"></span>
+      <div class="banner-actions">
+        <a href="#" target="_blank" rel="noopener" class="mini-btn" id="random-map-link" data-i18n="map_link">Map ↗</a>
+        <button type="button" class="icon-close" id="random-close" aria-label="Close">×</button>
+      </div>
+    </div>
+
+    <!-- 6. Café Ranking Cards -->
+    <main class="cafe-list" id="cafe-list"></main>
+
+    <!-- 7. Minimal Footer with Local CSV Loader -->
+    <footer class="footer">
+      <span style="display:inline-flex;align-items:center;gap:6px;">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 11V6" stroke="#528C66" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M10 8C7 8 5 6 5 4C8 4 10 5.5 10 8Z" fill="#78B388"/>
+          <path d="M10 7C13 7 15 5 15 3C12 3 10 4.5 10 7Z" fill="#528C66"/>
+          <path d="M6 11H14L13 17H7L6 11Z" fill="#F3C5AE" stroke="#2B211D" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="footer_note">Brewed &amp; potted in Ankara · Strictly metric</span>
+      </span>
+      <div>
+        <input type="file" id="csv-file-input" accept=".csv,text/csv" hidden />
+        <button type="button" class="load-csv-btn" id="footer-load-btn" data-i18n="btn_load_local">📄 Load local CSV</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. CONFIGURATION — PASTE YOUR GOOGLE SHEETS CSV LINK BELOW
+       ========================================================================== */
+    // Paste your Google Sheets "Publish to web" (CSV) link below:
+    const CSV_URL = 'PASTE_YOUR_GOOGLE_SHEETS_CSV_LINK_HERE';
+
+    /* ==========================================================================
+       2. BILINGUAL DICTIONARY (EN / TR) & SAFE STORAGE
+       ========================================================================== */
+    const I18N = {
+      en: {
+        nav_home: '← Home',
+        title: 'Ankara Coffee League',
+        subtitle: 'Every cup scored, ranked, and lovingly argued over.',
+        stat_total: 'Cafés Rated',
+        stat_top: 'Highest Score',
+        stat_avg: 'Average Score',
+        stat_price: 'Avg Cup Price',
+        btn_random: '🎲 Random Brew',
+        btn_load_csv: '📄 Load CSV',
+        btn_load_local: '📄 Load local CSV',
+        search_ph: 'Search café, district, or notes...',
+        sort_overall: 'Sort: Overall Score',
+        sort_cat: 'Sort: ',
+        sort_price_asc: 'Price: Low → High',
+        sort_price_desc: 'Price: High → Low',
+        sort_name: 'Name: A → Z',
+        all_districts: 'All',
+        map_link: 'Map ↗',
+        free: 'Free',
+        breakdown: 'Score breakdown',
+        empty_search: 'No cafés match your filter. Try another district or search!',
+        loading: 'Brewing the latest rankings…',
+        next_cup: 'Next cup:',
+        shuffling: 'Shuffling cafés…',
+        drop_hint: 'Drop your places.csv file here ☕',
+        footer_note: 'Brewed & potted in Ankara · Strictly metric',
+        plant_loved: 'The café plants feel loved 🌿',
+        plant_bloom: 'A tiny pastel flower bloomed! 🌸',
+        candle_on: 'Cozy candlelight glow: ON 🕯️',
+        candle_off: 'Cozy candlelight glow: OFF',
+        preview_msg: 'Preview mode — paste your Google Sheets CSV link in CSV_URL or drop your places.csv file here to load live data!'
+      },
+      tr: {
+        nav_home: '← Ana Sayfa',
+        title: 'Ankara Kahve Ligi',
+        subtitle: 'Her fincan puanlandı, sıralandı ve keyifle tartışıldı.',
+        stat_total: 'Puanlanan Mekân',
+        stat_top: 'En Yüksek Puan',
+        stat_avg: 'Ortalama Puan',
+        stat_price: 'Ort. Fincan Fiyatı',
+        btn_random: '🎲 Rastgele Seç',
+        btn_load_csv: '📄 CSV Yükle',
+        btn_load_local: '📄 Yerel CSV Yükle',
+        search_ph: 'Mekân, semt veya not ara...',
+        sort_overall: 'Sırala: Genel Puan',
+        sort_cat: 'Sırala: ',
+        sort_price_asc: 'Fiyat: Ucuz → Pahalı',
+        sort_price_desc: 'Fiyat: Pahalı → Ucuz',
+        sort_name: 'İsim: A → Z',
+        all_districts: 'Tümü',
+        map_link: 'Harita ↗',
+        free: 'Ücretsiz',
+        breakdown: 'Puan dökümü',
+        empty_search: 'Filtrene uyan mekân bulunamadı. Başka bir semt veya arama dene!',
+        loading: 'Güncel sıralamalar demleniyor…',
+        next_cup: 'Sıradaki fincan:',
+        shuffling: 'Mekânlar karıştırılıyor…',
+        drop_hint: 'places.csv dosyanı buraya bırak ☕',
+        footer_note: "Ankara'da demlendi ve sulandı · Tamamen metrik",
+        plant_loved: 'Kafe bitkileri çok mutlu oldu 🌿',
+        plant_bloom: 'Minik bir pastel çiçek açtı! 🌸',
+        candle_on: 'Sıcak mum ışığı modu: AÇIK 🕯️',
+        candle_off: 'Sıcak mum ışığı modu: KAPALI',
+        preview_msg: 'Önizleme modu — canlı veriler için Google Sheets CSV linkini CSV_URL kısmına yapıştır veya places.csv dosyanı buraya sürükle!'
+      }
+    };
+
+    const CAT_TR_MAP = {
+      'espresso': 'Espresso',
+      'filter and v60': 'Filtre & V60',
+      'beans': 'Çekirdek',
+      'milk drinks': 'Sütlü İçecekler',
+      'price value': 'Fiyat / Performans',
+      'service': 'Servis',
+      'atmosphere': 'Ortam',
+      'work friendly': 'Çalışmaya Uygunluk'
+    };
+
+    const SAMPLE_CSV = `Name,District,Espresso x2,Filter and V60 x3,Beans x2,Milk drinks x1,Price value x1,Service x1,Atmosphere x1,Work friendly x1,Price TL,Notes,Notes TR,Map link
+Pulp Coffee Roasters,Çankaya,9.2,9.6,9.5,8.8,8.5,9.0,9.2,8.4,145,Crisp Ethiopian V60 with jasmine notes and calm sunlit tables.,Yasemin notalı tertemiz Etiyopya V60 ve gün ışığı alan sakin masalar.,
+Oat & Ember,Bahçelievler,8.9,9.1,8.8,9.4,8.6,9.2,9.0,8.8,130,Silky flat white and friendly baristas who dial in every morning.,İpeksi flat white ve her sabah özenle ayar yapan güler yüzlü baristalar.,
+Kızılay Lab Brew,Kızılay,8.7,8.9,9.0,8.2,9.1,8.5,8.0,7.8,110,Punchy espresso tonic and great value right in the center.,Merkezde harika fiyat/performanslı yoğun espresso tonic.,
+Tunalı Roast House,Tunalı,8.5,8.4,8.6,8.8,7.9,8.7,9.3,9.0,155,Cozy pastel corner with plenty of outlets for laptop sessions.,Bilgisayarla çalışmak için bol prizli sıcak ve ferah bir köşe.,
+ODTÜ Morning Club,ODTÜ,8.2,8.6,8.1,8.0,9.5,8.8,8.4,8.6,95,Honest batch brew and warm campus energy.,Dürüst filtre kahve ve samimi kampüs enerjisi.,`;
+
+    function safeGet(k, fb) {
+      try { const v = localStorage.getItem(k); return v !== null ? v : fb; }
+      catch (e) { return fb; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); } catch (e) {}
+    }
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    /* ==========================================================================
+       3. APP STATE
+       ========================================================================== */
+    let lang = safeGet('acl_lang', (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+    if (!I18N[lang]) lang = 'en';
+
+    let dark = safeGet('acl_theme', '')
+      ? safeGet('acl_theme', 'light') === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    let categories = [];
+    let places = [];
+    let activeDistrict = 'all';
+    let randomTimer = null;
+    let waterCount = parseInt(safeGet('acl_water', '0'), 10) || 0;
+    let plantTaps = { monstera: 0, succulent: 0 };
+    let warmGlow = safeGet('acl_glow', '0') === '1';
+    let toastTimer = null;
+    function parseCSVGrid(rawText) {
+      const text = rawText.replace(/^\uFEFF/, '');
+      const firstLine = text.split(/\r?\n/)[0] || '';
+      const sep = (firstLine.split(';').length > firstLine.split(',').length) ? ';' : ',';
+
+      const rows = [[]];
+      let cell = '';
+      let quoted = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { cell += '"'; i++; }
+            else quoted = false;
+          } else {
+            cell += c;
+          }
+        } else if (c === '"' && cell === '') {
+          quoted = true;
+        } else if (c === sep) {
+          rows[rows.length - 1].push(cell);
+          cell = '';
+        } else if (c === '\n') {
+          rows[rows.length - 1].push(cell);
+          cell = '';
+          rows.push([]);
+        } else if (c !== '\r') {
+          cell += c;
+        }
+      }
+      rows[rows.length - 1].push(cell);
+      return rows.filter(r => r.some(v => v.trim() !== ''));
+    }
+
+    function isKnownField(h) {
+      const s = String(h || '').trim().toLowerCase();
+      return ['district', 'price tl', 'notes', 'notes tr', 'map link'].includes(s) || /^.+?\s*x\d+(?:[.,]\d+)?$/i.test(s);
+    }
+
+    function transposeGrid(grid) {
+      const maxCols = Math.max(...grid.map(r => r.length));
+      const out = [];
+      for (let c = 0; c < maxCols; c++) {
+        const row = [];
+        for (let r = 0; r < grid.length; r++) {
+          row.push(grid[r][c] !== undefined ? grid[r][c] : '');
+        }
+        out.push(row);
+      }
+      return out;
+    }
+
+    function decodeBuffer(buffer) {
+      try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+      } catch (e) {
+        return new TextDecoder('windows-1254').decode(buffer);
+      }
+    }
+
+    function loadCSVText(text, isPreview) {
+      let grid = parseCSVGrid(text);
+      if (grid.length < 2) throw new Error('CSV has no data rows.');
+
+      const row0 = grid[0].map(v => v.trim().toLowerCase());
+      const col0 = grid.map(r => (r[0] || '').trim().toLowerCase());
+
+      const rowOriented = row0.includes('name') && row0.some(isKnownField);
+      const colOriented = col0.includes('name') && col0.some(isKnownField);
+
+      if (!rowOriented && colOriented) {
+        grid = transposeGrid(grid);
+      } else if (!rowOriented && !colOriented) {
+        throw new Error('Could not find a "Name" header in rows or columns.');
+      }
+
+      const headers = grid[0].map(h => h.trim());
+      const dataRows = grid.slice(1);
+
+      categories = [];
+      headers.forEach((h, idx) => {
+        const m = h.match(/^(.*?)\s*x(\d+(?:[.,]\d+)?)$/i);
+        if (m) {
+          const weight = parseFloat(m[2].replace(',', '.'));
+          if (!isNaN(weight) && weight > 0) {
+            categories.push({ idx, rawName: m[1].trim(), weight });
+          }
+        }
+      });
+
+      const findCol = target => headers.findIndex(h => h.toLowerCase() === target);
+      const iName = findCol('name');
+      const iDist = findCol('district');
+      const iPrice = findCol('price tl');
+      const iNotes = findCol('notes');
+      const iNotesTr = findCol('notes tr');
+      const iMap = findCol('map link');
+
+      const getVal = (row, idx) => (idx >= 0 && row[idx] !== undefined) ? row[idx].trim() : '';
+
+      places = dataRows.map((row, rIdx) => {
+        const name = getVal(row, iName);
+        if (!name) return null;
+
+        const scores = categories.map(cat => {
+          const raw = (row[cat.idx] || '').trim().replace(',', '.');
+          if (raw === '') return null;
+          const num = parseFloat(raw);
+          return isNaN(num) ? null : Math.max(0, Math.min(10, num));
+        });
+
+        let sum = 0, wSum = 0;
+        scores.forEach((sc, k) => {
+          if (sc !== null) {
+            sum += sc * categories[k].weight;
+            wSum += categories[k].weight;
+          }
+        });
+
+        const priceRaw = getVal(row, iPrice).replace(',', '.');
+        const priceNum = priceRaw !== '' && !isNaN(parseFloat(priceRaw)) ? parseFloat(priceRaw) : null;
+
+        return {
+          id: 'cafe-' + rIdx,
+          name,
+          district: getVal(row, iDist),
+          price: priceNum,
+          notes: getVal(row, iNotes),
+          notesTr: getVal(row, iNotesTr),
+          map: getVal(row, iMap),
+          scores,
+          total: wSum > 0 ? sum / wSum : null
+        };
+      }).filter(Boolean);
+
+      activeDistrict = 'all';
+      $('preview-banner').classList.toggle('show', !!isPreview);
+      if (isPreview) $('preview-banner-text').textContent = I18N[lang].preview_msg;
+
+      buildSortOptions();
+      buildDistrictPills();
+      renderStats();
+      renderAll();
+    }
+
+    function getCategoryLabel(cat) {
+      const parts = cat.rawName.split('|').map(s => s.trim());
+      if (lang === 'tr') {
+        return parts[1] || CAT_TR_MAP[parts[0].toLowerCase()] || parts[0];
+      }
+      return parts[0];
+    }
+
+    /* ==========================================================================
+       5. RENDERING: STATS, PODIUM, DISTRICTS & CAFÉ CARDS
+       ========================================================================== */
+    function renderStats() {
+      $('st-total').textContent = places.length;
+      const scored = places.filter(p => p.total !== null).map(p => p.total);
+      $('st-top').textContent = scored.length ? Math.max(...scored).toFixed(1) : '–';
+      $('st-avg').textContent = scored.length
+        ? (scored.reduce((a, b) => a + b, 0) / scored.length).toFixed(1)
+        : '–';
+
+      const validPrices = places.filter(p => p.price !== null && p.price > 0).map(p => p.price);
+      $('st-price').textContent = validPrices.length
+        ? Math.round(validPrices.reduce((a, b) => a + b, 0) / validPrices.length) + ' TL'
+        : '–';
+    }
+
+    function buildSortOptions() {
+      const sel = $('sort-select');
+      const prev = sel.value || 'overall';
+      const t = I18N[lang];
+      sel.innerHTML = '';
+      sel.add(new Option(t.sort_overall, 'overall'));
+      categories.forEach((c, idx) => sel.add(new Option(t.sort_cat + getCategoryLabel(c), 'cat:' + idx)));
+      sel.add(new Option(t.sort_price_asc, 'price_asc'));
+      sel.add(new Option(t.sort_price_desc, 'price_desc'));
+      sel.add(new Option(t.sort_name, 'name'));
+      sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'overall';
+    }
+
+    function buildDistrictPills() {
+      const strip = $('district-strip');
+      const counts = new Map();
+      places.forEach(p => {
+        if (p.district) counts.set(p.district, (counts.get(p.district) || 0) + 1);
+      });
+
+      const entries = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+      strip.innerHTML = '';
+
+      const addPill = (val, label, count) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dist-pill' + (activeDistrict === val ? ' active' : '');
+        b.innerHTML = `<span>${esc(label)}</span><span class="cnt">${count}</span>`;
+        b.addEventListener('click', () => {
+          activeDistrict = val;
+          buildDistrictPills();
+          renderAll();
+        });
+        strip.appendChild(b);
+      };
+
+      addPill('all', I18N[lang].all_districts, places.length);
+      entries.forEach(([dist, cnt]) => addPill(dist, dist, cnt));
+    }
+
+    function getMapUrl(p) {
+      return /^https?:\/\//i.test(p.map)
+        ? p.map
+        : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${p.name} ${p.district} Ankara`);
+    }
+
+    function getVisibleSorted() {
+      const q = $('search-input').value.trim().toLocaleLowerCase('tr');
+      const sortVal = $('sort-select').value || 'overall';
+
+      const filtered = places.filter(p => {
+        if (activeDistrict !== 'all' && p.district !== activeDistrict) return false;
+        if (!q) return true;
+        const hay = `${p.name} ${p.district} ${p.notes} ${p.notesTr}`.toLocaleLowerCase('tr');
+        return hay.includes(q);
+      });
+
+      const scoreOf = p => {
+        if (sortVal.startsWith('cat:')) {
+          const ci = parseInt(sortVal.slice(4), 10);
+          return p.scores[ci];
+        }
+        return p.total;
+      };
+
+      return filtered.sort((a, b) => {
+        if (sortVal === 'name') return a.name.localeCompare(b.name, 'tr');
+        if (sortVal === 'price_asc') return (a.price ?? 999999) - (b.price ?? 999999);
+        if (sortVal === 'price_desc') return (b.price ?? -1) - (a.price ?? -1);
+        return (scoreOf(b) ?? -1) - (scoreOf(a) ?? -1);
+      });
+    }
+
+    function renderPodium(list) {
+      const podium = $('podium');
+      const sortVal = $('sort-select').value || 'overall';
+      const q = $('search-input').value.trim();
+      const top3 = list.filter(p => p.total !== null).slice(0, 3);
+
+      if (sortVal !== 'overall' || q !== '' || activeDistrict !== 'all' || top3.length < 3) {
+        podium.classList.remove('show');
+        podium.innerHTML = '';
+        return;
+      }
+
+      const crownSvg = `<svg width="16" height="14" viewBox="0 0 20 16" fill="currentColor"><path d="M2 13L1 4l5 4 4-6 4 6 5-4-1 9H2z"/></svg>`;
+      const laurelSvg = `<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" opacity="0.7"><path d="M8 14C8 8 4 4 1 4C1 9 4 13 8 14Z"/><path d="M8 14C8 8 12 4 15 4C15 9 12 13 8 14Z"/></svg>`;
+      // Order visually: #2 left, #1 center, #3 right
+      const order = [
+        { p: top3[1], cls: 'p2', num: '#2', icon: laurelSvg },
+        { p: top3[0], cls: 'p1', num: '#1', icon: crownSvg },
+        { p: top3[2], cls: 'p3', num: '#3', icon: laurelSvg }
+      ];
+
+      podium.innerHTML = order.map(item => `
+        <div class="podium-card ${item.cls}" data-target="${item.p.id}" role="button" tabindex="0">
+          <span class="podium-rank">${item.icon}${item.num}</span>
+          <div class="podium-name">${esc(item.p.name)}</div>
+          <div class="podium-dist">${esc(item.p.district || 'Ankara')}</div>
+          <div class="podium-score">${item.p.total.toFixed(1)}</div>
+        </div>
+      `).join('');
+
+      podium.classList.add('show');
+      podium.querySelectorAll('.podium-card').forEach(el => {
+        el.addEventListener('click', () => focusCafeCard(el.dataset.target, true));
+      });
+    }
+
+    function focusCafeCard(id, openDetails) {
+      const card = document.getElementById(id);
+      if (!card) return;
+      if (openDetails) {
+        const det = card.querySelector('details');
+        if (det) det.open = true;
+      }
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('pulse-highlight');
+      void card.offsetWidth;
+      card.classList.add('pulse-highlight');
+    }
+
+    function renderAll() {
+      const list = getVisibleSorted();
+      renderPodium(list);
+
+      const container = $('cafe-list');
+      const t = I18N[lang];
+      const sortVal = $('sort-select').value || 'overall';
+      const activeCatIdx = sortVal.startsWith('cat:') ? parseInt(sortVal.slice(4), 10) : -1;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">${places.length ? t.empty_search : t.loading}</div>`;
+        return;
+      }
+
+      const miniCrown = `<svg width="13" height="11" viewBox="0 0 20 16" fill="currentColor" style="margin-bottom:1px"><path d="M2 13L1 4l5 4 4-6 4 6 5-4-1 9H2z"/></svg>`;
+      let rankCounter = 0;
+
+      container.innerHTML = list.map(p => {
+        const shownScore = activeCatIdx >= 0 ? p.scores[activeCatIdx] : p.total;
+        const rankNum = shownScore !== null ? ++rankCounter : null;
+        const rankCls = rankNum === 1 ? 'r1' : rankNum === 2 ? 'r2' : rankNum === 3 ? 'r3' : '';
+
+        let scoreCls = 'score-none';
+        if (shownScore !== null) {
+          scoreCls = shownScore >= 8.5 ? 'score-high' : shownScore >= 7.0 ? 'score-mid' : 'score-low';
+        }
+
+        const priceHtml = p.price !== null
+          ? `<span class="tag-pill tag-price">${p.price === 0 ? t.free : p.price + ' TL'}</span>`
+          : '';
+
+        const noteText = (lang === 'tr' && p.notesTr) ? p.notesTr : p.notes;
+
+        const breakdownHtml = categories.length ? `
+          <details class="breakdown">
+            <summary><span class="chev">▸</span> ${t.breakdown}</summary>
+            <div class="breakdown-grid">
+              ${categories.map((cat, idx) => {
+                const sc = p.scores[idx];
+                const pct = sc !== null ? (sc * 10) : 0;
+                const barCls = sc === null ? '' : sc >= 8.5 ? 'high' : sc >= 7.0 ? 'mid' : 'low';
+                return `
+                  <div class="b-row">
+                    <div class="b-label"><span>${esc(getCategoryLabel(cat))}</span><span class="b-weight">×${cat.weight}</span></div>
+                    <div class="b-track"><div class="b-fill ${barCls}" style="width:${pct}%"></div></div>
+                    <div class="b-val">${sc !== null ? sc.toFixed(1) : '–'}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </details>
+        ` : '';
+
+        return `
+          <article class="cafe-card" id="${p.id}">
+            <div class="card-main">
+              <div class="rank-badge ${rankCls}">
+                ${rankNum === 1 ? miniCrown : ''}
+                <span>${rankNum !== null ? '#' + rankNum : '–'}</span>
+              </div>
+              <div class="cafe-info">
+                <h2 class="cafe-name">${esc(p.name)}</h2>
+                <div class="cafe-meta">
+                  ${p.district ? `<span class="tag-pill tag-dist">${esc(p.district)}</span>` : ''}
+                  ${priceHtml}
+                </div>
+                ${noteText ? `<p class="cafe-notes">${esc(noteText)}</p>` : ''}
+              </div>
+              <div class="card-right">
+                <div class="score-pill ${scoreCls}">${shownScore !== null ? shownScore.toFixed(1) : '?'}</div>
+                <a class="map-pill" href="${esc(getMapUrl(p))}" target="_blank" rel="noopener">${t.map_link}</a>
+              </div>
+            </div>
+            ${breakdownHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       6. PLAYFUL FEATURES: SHELF MASCOTS, PLANT CARE, CANDLE & RANDOM BREW
+       ========================================================================== */
+    function showPlantToast(msg) {
+      const el = $('plant-toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function updateWaterBadge() {
+      if (waterCount > 0) {
+        $('water-count').textContent = waterCount;
+        $('water-badge').classList.add('show');
+      }
+    }
+
+    const BURST_MAP = {
+      monstera: ['🌿', '💧', '✨', '🌱', '🍃'],
+      succulent: ['🌱', '✨', '💜', '💧', '🌿'],
+      v60: ['☕', '✨', '🤎', '☁️'],
+      espresso: ['🤎', '💛', '✨', '☕'],
+      candle: ['🕯️', '✨', '💛', '⭐']
+    };
+
+    document.querySelectorAll('.mascot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.mascot;
+        btn.classList.remove('bouncing');
+        void btn.offsetWidth;
+        btn.classList.add('bouncing');
+
+        // Cozy Candlelight Toggle
+        if (type === 'candle') {
+          warmGlow = !warmGlow;
+          safeSet('acl_glow', warmGlow ? '1' : '0');
+          document.body.classList.toggle('warm-glow', warmGlow);
+          showPlantToast(warmGlow ? I18N[lang].candle_on : I18N[lang].candle_off);
+        }
+
+        // Plant Watering & 3-Tap Bloom Delight
+        if (btn.dataset.plant === 'true') {
+          waterCount++;
+          safeSet('acl_water', String(waterCount));
+          updateWaterBadge();
+          plantTaps[type] = (plantTaps[type] || 0) + 1;
+
+          if (plantTaps[type] === 3 && !btn.classList.contains('bloomed')) {
+            btn.classList.add('bloomed');
+            showPlantToast(I18N[lang].plant_bloom);
+          } else if (waterCount === 1) {
+            showPlantToast(I18N[lang].plant_loved);
+          }
+        }
+
+        const icons = BURST_MAP[type] || ['☕', '✨'];
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        for (let i = 0; i < 10; i++) {
+          const el = document.createElement('span');
+          el.className = 'burst-particle';
+          el.textContent = icons[i % icons.length];
+          const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+          const dist = 38 + Math.random() * 48;
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          el.style.setProperty('--ty', (Math.sin(angle) * dist - 18) + 'px');
+          el.style.setProperty('--rot', ((Math.random() - 0.5) * 140) + 'deg');
+          el.addEventListener('animationend', () => el.remove(), { once: true });
+          document.body.appendChild(el);
+        }
+      });
+    });
+
+    $('random-btn').addEventListener('click', () => {
+      const visible = getVisibleSorted();
+      if (!visible.length) return;
+
+      clearInterval(randomTimer);
+      const banner = $('random-banner');
+      const textEl = $('random-banner-text');
+      const mapEl = $('random-map-link');
+      banner.classList.add('show');
+
+      let ticks = 0;
+      const totalTicks = 10; // ~700ms roulette
+      randomTimer = setInterval(() => {
+        const pick = visible[Math.floor(Math.random() * visible.length)];
+        ticks++;
+        if (ticks < totalTicks) {
+          textEl.textContent = `🎲 ${I18N[lang].shuffling} ${pick.name}`;
+        } else {
+          clearInterval(randomTimer);
+          textEl.textContent = `☕ ${I18N[lang].next_cup} ${pick.name}${pick.district ? ' — ' + pick.district : ''}`;
+          mapEl.href = getMapUrl(pick);
+          focusCafeCard(pick.id, false);
+        }
+      }, 70);
+    });
+
+    $('random-close').addEventListener('click', () => $('random-banner').classList.remove('show'));
+
+    /* ==========================================================================
+       7. LANGUAGE, THEME, LOCAL FILE LOADER & DRAG-AND-DROP
+       ========================================================================== */
+    function applyTheme() {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      $('theme-btn').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function applyLang(next) {
+      lang = next;
+      safeSet('acl_lang', lang);
+      document.documentElement.lang = lang;
+      document.title = I18N[lang].title;
+      $('btn-en').setAttribute('aria-pressed', lang === 'en');
+      $('btn-tr').setAttribute('aria-pressed', lang === 'tr');
+
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      $('search-input').placeholder = dict.search_ph;
+      if ($('preview-banner').classList.contains('show')) {
+        $('preview-banner-text').textContent = dict.preview_msg;
+      }
+
+      buildSortOptions();
+      buildDistrictPills();
+      renderAll();
+    }
+
+    $('btn-en').addEventListener('click', () => applyLang('en'));
+    $('btn-tr').addEventListener('click', () => applyLang('tr'));
+    $('theme-btn').addEventListener('click', () => {
+      dark = !dark;
+      safeSet('acl_theme', dark ? 'dark' : 'light');
+      applyTheme();
+    });
+
+    $('search-input').addEventListener('input', renderAll);
+    $('sort-select').addEventListener('change', renderAll);
+    $('banner-close').addEventListener('click', () => $('preview-banner').classList.remove('show'));
+
+    // Local CSV File Picker
+    const triggerFilePick = () => $('csv-file-input').click();
+    $('footer-load-btn').addEventListener('click', triggerFilePick);
+    $('banner-load-btn').addEventListener('click', triggerFilePick);
+
+    async function handleFile(file) {
+      if (!file) return;
+      try {
+        const buf = await file.arrayBuffer();
+        loadCSVText(decodeBuffer(buf), false);
+      } catch (e) {
+        $('preview-banner-text').textContent = 'Could not read CSV: ' + e.message;
+        $('preview-banner').classList.add('show');
+      }
+    }
+
+    $('csv-file-input').addEventListener('change', e => {
+      handleFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    // Full-page Drag-and-Drop
+    let dragDepth = 0;
+    window.addEventListener('dragenter', e => {
+      e.preventDefault();
+      dragDepth++;
+      $('drop-overlay').classList.add('show');
+    });
+    window.addEventListener('dragover', e => e.preventDefault());
+    window.addEventListener('dragleave', () => {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) $('drop-overlay').classList.remove('show');
+    });
+    window.addEventListener('drop', e => {
+      e.preventDefault();
+      dragDepth = 0;
+      $('drop-overlay').classList.remove('show');
+      if (e.dataTransfer && e.dataTransfer.files.length) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    /* ==========================================================================
+       8. SMART LOADING FLOW (CSV_URL → ./places.csv → SAMPLE PREVIEW)
+       ========================================================================== */
+    async function fetchCSV(url) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return decodeBuffer(await res.arrayBuffer());
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function init() {
+      applyTheme();
+      document.body.classList.toggle('warm-glow', warmGlow);
+      updateWaterBadge();
+      applyLang(lang);
+
+      const hasValidUrl = /^https?:\/\//i.test(CSV_URL);
+      if (hasValidUrl) {
+        try {
+          const text = await fetchCSV(CSV_URL);
+          loadCSVText(text, false);
+          return;
+        } catch (e) { /* fall through to ./places.csv */ }
+      }
+
+      try {
+        const text = await fetchCSV('./places.csv');
+        loadCSVText(text, false);
+      } catch (e) {
+        loadCSVText(SAMPLE_CSV, true);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
