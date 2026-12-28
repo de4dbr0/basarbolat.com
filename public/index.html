@@ -1305,8 +1305,8 @@
             <button type="button" class="btn bench-btn btn-active" data-model="endmill">🔩 <span data-i18n="m_endmill">Carbide End Mill</span></button>
             <button type="button" class="btn bench-btn" data-model="mcu">📟 <span data-i18n="m_mcu">Avionics MCU</span></button>
             <button type="button" class="btn bench-btn" data-model="aircraft">✈️ <span data-i18n="m_aircraft">Swept-Wing Jet</span></button>
-            <button type="button" class="btn bench-btn" data-model="camera">📷 <span data-i18n="m_camera">DSLR Rig</span></button>
-            <button type="button" class="btn bench-btn" data-model="guitar">🎸 <span data-i18n="m_guitar">Classical Guitar</span></button>
+            <button type="button" class="btn bench-btn" data-model="camera">📷 <span data-i18n="m_camera">Canon 5D Mk III</span></button>
+            <button type="button" class="btn bench-btn" data-model="polo">🚗 <span data-i18n="m_polo">2022 VW Polo</span></button>
             <button type="button" class="btn bench-btn" data-model="gears">⚙️ <span data-i18n="m_gears">Planetary Gears</span></button>
             <button type="button" class="btn bench-btn" data-model="burger">🍔 <span data-i18n="m_burger">Exploding Burger</span></button>
             <button type="button" class="btn bench-btn" data-model="coffee">☕ <span data-i18n="m_coffee">Steaming Coffee</span></button>
@@ -1419,23 +1419,37 @@
           o.connect(g); g.connect(c.destination); o.start(c.currentTime + d); o.stop(c.currentTime + d + 0.12);
         });
       },
-      chord: function () {
+      horn: function () {
         var c = getAudio(); if (!c) return;
-        [196, 246.94, 293.66, 392, 493.88].forEach(function (freq, i) {
-          var o = c.createOscillator(), g = c.createGain();
-          o.type = 'triangle'; o.frequency.setValueAtTime(freq, c.currentTime + i * 0.045);
-          g.gain.setValueAtTime(0.06, c.currentTime + i * 0.045);
-          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + i * 0.045 + 0.85);
-          o.connect(g); g.connect(c.destination); o.start(c.currentTime + i * 0.045); o.stop(c.currentTime + i * 0.045 + 0.9);
+        [0, 0.16].forEach(function (d, idx) {
+          var dur = idx === 0 ? 0.11 : 0.19;
+          [415.3, 523.25].forEach(function (freq) {
+            var o = c.createOscillator(), flt = c.createBiquadFilter(), g = c.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(freq, c.currentTime + d);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(1650, c.currentTime + d);
+            g.gain.setValueAtTime(0.001, c.currentTime + d);
+            g.gain.linearRampToValueAtTime(0.048, c.currentTime + d + 0.012);
+            g.gain.setValueAtTime(0.045, c.currentTime + d + dur - 0.025);
+            g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d + dur);
+            o.connect(flt); flt.connect(g); g.connect(c.destination);
+            o.start(c.currentTime + d); o.stop(c.currentTime + d + dur + 0.01);
+          });
         });
       },
       shutter: function () {
         var c = getAudio(); if (!c) return;
-        var o = c.createOscillator(), g = c.createGain();
-        o.type = 'square'; o.frequency.setValueAtTime(980, c.currentTime);
-        o.frequency.exponentialRampToValueAtTime(120, c.currentTime + 0.06);
-        g.gain.setValueAtTime(0.07, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.06);
-        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.065);
+        [0, 0.048].forEach(function (d, idx) {
+          var o = c.createOscillator(), g = c.createGain();
+          o.type = idx === 0 ? 'triangle' : 'square';
+          o.frequency.setValueAtTime(idx === 0 ? 1250 : 880, c.currentTime + d);
+          o.frequency.exponentialRampToValueAtTime(idx === 0 ? 160 : 110, c.currentTime + d + 0.038);
+          g.gain.setValueAtTime(0.068, c.currentTime + d);
+          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d + 0.04);
+          o.connect(g); g.connect(c.destination);
+          o.start(c.currentTime + d); o.stop(c.currentTime + d + 0.045);
+        });
       },
       win: function () {
         var c = getAudio(); if (!c) return;
@@ -1468,8 +1482,8 @@
         launch_burger: 'Launch /burger →', launch_coffee: 'Launch /kahve →', launch_mill: 'Try 3D Mill ↑',
         bench_kicker: '03 // INTERACTIVE 3D TURNTABLE', bench_title: '3D Workbench Showcase',
         bench_tap_hint: 'Tap / Click the 3D object for its special action!',
-        m_endmill: 'Carbide End Mill', m_mcu: 'Avionics MCU', m_aircraft: 'Swept-Wing Jet', m_camera: 'DSLR Rig',
-        m_guitar: 'Classical Guitar', m_gears: 'Planetary Gears', m_burger: 'Exploding Burger', m_coffee: 'Steaming Coffee',
+        m_endmill: 'Carbide End Mill', m_mcu: 'Avionics MCU', m_aircraft: 'Swept-Wing Jet', m_camera: 'Canon 5D Mk III',
+        m_polo: '2022 VW Polo', m_gears: 'Planetary Gears', m_burger: 'Exploding Burger', m_coffee: 'Steaming Coffee',
         about_kicker: '04 // ENGINEERING SPEC SHEET', about_title: 'About Me',
         sp_role_l: 'ROLE', sp_role_v: 'Mechanical Engineer & CNC Machinist',
         sp_loc_l: 'BASE', sp_tool_l: 'TOOLING', sp_tool_v: 'SolidWorks · CAM · 3-Axis Milling & Turning',
@@ -1484,8 +1498,8 @@
           endmill: { title: 'Carbide End Mill', desc: '4-flute solid carbide end mill mounted in an ER32 collet chuck for high-speed 6061 aluminum pocketing.', act: 'Tap 3D model → Rev to 12,000 RPM + spark burst' },
           mcu: { title: 'Avionics MCU Board', desc: 'Custom embedded flight-sim & CNC controller board with live telemetry OLED and gold pin headers.', act: 'Tap 3D model → Cycle G1000 ALT / HDG / CNC DRO' },
           aircraft: { title: 'Swept-Wing Jet', desc: 'Twin-engine swept-wing jet celebrating aviation, aerodynamics, and flight simulation.', act: 'Tap 3D model → 360° Barrel Roll + Ankara ATC Radar' },
-          camera: { title: 'DSLR Camera Rig', desc: 'Matte magnesium-alloy body with red-ring telephoto lens and optical glass element.', act: 'Tap 3D model → Fire Shutter & Studio Flash' },
-          guitar: { title: 'Classical Guitar', desc: 'Spruce top, rosette soundhole, mahogany neck, and 6 tensioned strings for off-the-clock riffs.', act: 'Tap 3D model → Strum Web Audio Chord' },
+          camera: { title: 'Canon EOS 5D Mark III', desc: 'Full-frame magnesium-alloy DSLR with curved pentaprism, top status LCD, Quick Control wheel, and EF 24-70mm f/2.8L II USM lens.', act: 'Tap 3D model → Fire Mirror-Slap Shutter & Studio Strobe' },
+          polo: { title: '2022 Volkswagen Polo', desc: 'Facelifted Mk6 5-door hatchback bouncing on active coilovers — IQ.LIGHT LED lightbar, two-piece LED taillights, and 06 Ankara plates.', act: 'Tap 3D model → Hydraulic Jump + Dual-Tone Horn & High-Beams' },
           gears: { title: 'Planetary Gearset', desc: 'Sun, 3 meshing planets, and outer ring gear machined with involute tooth geometry.', act: 'Tap 3D model → Toggle Turbo / Reverse Drive' },
           burger: { title: 'Exploding 3D Burger', desc: 'Toasted sesame brioche, crisp lettuce, melted cheddar, seared smash patty, and tomato.', act: 'Tap 3D model → Explode / Reassemble Layers' },
           coffee: { title: 'Steaming 3D Coffee', desc: 'Ceramic specialty mug with glossy espresso crema and rising 3D steam puffs.', act: 'Tap 3D model → Swirl Crema & Boost Steam' }
@@ -1518,8 +1532,8 @@
         launch_burger: '/burger Aç →', launch_coffee: '/kahve Aç →', launch_mill: '3D Frezeyi Dene ↑',
         bench_kicker: '03 // ETKİLEŞİMLİ 3D DÖNER TABLA', bench_title: '3D Tezgâh Vitrini',
         bench_tap_hint: 'Özel aksiyonu için 3D objeye dokun / tıkla!',
-        m_endmill: 'Karbür Parmak Freze', m_mcu: 'Aviyonik MCU', m_aircraft: 'Ok Kanatlı Jet', m_camera: 'DSLR Gövde',
-        m_guitar: 'Klasik Gitar', m_gears: 'Planet Dişli', m_burger: '3D Burger', m_coffee: '3D Kahve',
+        m_endmill: 'Karbür Parmak Freze', m_mcu: 'Aviyonik MCU', m_aircraft: 'Ok Kanatlı Jet', m_camera: 'Canon 5D Mk III',
+        m_polo: '2022 VW Polo', m_gears: 'Planet Dişli', m_burger: '3D Burger', m_coffee: '3D Kahve',
         about_kicker: '04 // MÜHENDİSLİK TEKNİK FÖYÜ', about_title: 'Hakkımda',
         sp_role_l: 'UNVAN', sp_role_v: 'Makine Mühendisi & CNC Operatörü',
         sp_loc_l: 'KONUM', sp_tool_l: 'TEKNOLOJİ', sp_tool_v: 'SolidWorks · CAM · 3 Eksen Freze & Torna',
@@ -1534,8 +1548,8 @@
           endmill: { title: 'Karbür Parmak Freze', desc: 'Yüksek devirli 6061 alüminyum cep işleme için ER32 pensli 4 ağızlı karbür freze.', act: '3D modele dokun → 12.000 RPM + kıvılcım' },
           mcu: { title: 'Aviyonik MCU Kartı', desc: 'Canlı telemetri OLED ekranlı özel uçuş simülatörü ve CNC kontrol kartı.', act: '3D modele dokun → G1000 ALT / HDG / CNC DRO' },
           aircraft: { title: 'Ok Kanatlı Jet', desc: 'Havacılık, aerodinamik ve uçuş simülasyonu tutkusu için çift motorlu jet.', act: '3D modele dokun → 360° Tono + Ankara ATC Radarı' },
-          camera: { title: 'DSLR Kamera', desc: 'Kırmızı halkalı telefoto lensli ve optik camlı mat magnezyum gövde.', act: '3D modele dokun → Deklanşör & Stüdyo Flaşı' },
-          guitar: { title: 'Klasik Gitar', desc: 'Ladin gövde, maun sap ve 6 telli sıcak akustik tını.', act: '3D modele dokun → Web Audio Akor Çal' },
+          camera: { title: 'Canon EOS 5D Mark III', desc: 'Kavisli pentaprizma, üst durum LCD\'si, arka hızlı kontrol tekeri ve EF 24-70mm f/2.8L II kırmızı halkalı lensiyle tam kare magnezyum DSLR.', act: '3D modele dokun → Ayna Sesi, Deklanşör & Stüdyo Flaşı' },
+          polo: { title: '2022 Volkswagen Polo', desc: 'Aktif süspansiyonda zıplayan makyajlı Mk6 hatchback — IQ.LIGHT LED ışık şeridi, çift parçalı LED stoplar ve 06 Ankara plakasıyla.', act: '3D modele dokun → Hidrolik Zıplama + Çift Ton Korna & Selektör' },
           gears: { title: 'Planet Dişli Seti', desc: 'Güneş, 3 planet ve dış çember dişliden oluşan mekanik redüktör.', act: '3D modele dokun → Turbo / Ters Yön' },
           burger: { title: 'Katmanlı 3D Burger', desc: 'Susamlı brioche, marul, erimiş cheddar, mühürlü smash köfte ve domates.', act: '3D modele dokun → Katmanları Patlat / Birleştir' },
           coffee: { title: 'Buharlı 3D Kahve', desc: 'Parlak espresso kremalı seramik kupa ve yükselen 3D buharlar.', act: '3D modele dokun → Kremayı Çalkala & Buhar' }
@@ -2670,7 +2684,8 @@
       scene.add(modelRoot);
 
       var state = {
-        revTimer: 0, oledIdx: 0, rollT: 0, flashT: 0, strumT: 0,
+        revTimer: 0, oledIdx: 0, rollT: 0, flashT: 0, shotIdx: 0,
+        poloPhase: 0, poloHopT: 0, poloWheelRot: 0,
         gearDir: 1, gearTurbo: false, burgerOpen: false, burgerMix: 0, coffeeBoost: 0
       };
 
@@ -2754,45 +2769,843 @@
         models.aircraft = g;
       })();
 
-      // 4. DSLR Rig
+      // 4. Canon EOS 5D Mark III + EF 24-70mm f/2.8L II USM
+      var drawCamScreens = null;
       (function () {
         var g = new THREE.Group();
-        var bodyMat = new THREE.MeshStandardMaterial({ color: 0x1E242E, roughness: 0.65, metalness: 0.3 });
-        var body = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.35, 0.9), bodyMat);
-        g.add(body);
-        var prism = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.42, 0.75), bodyMat);
-        prism.position.set(0, 0.85, 0); g.add(prism);
-        var barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.58, 1.4, 24), bodyMat);
-        barrel.rotation.x = Math.PI / 2; barrel.position.set(0, -0.05, 1.0); g.add(barrel);
-        var redRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.035, 10, 28), new THREE.MeshBasicMaterial({ color: 0xEF4444 }));
-        redRing.position.set(0, -0.05, 1.45); g.add(redRing);
-        var glass = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.08, 24), new THREE.MeshStandardMaterial({ color: 0x0EA5E9, metalness: 0.9, roughness: 0.08 }));
-        glass.rotation.x = Math.PI / 2; glass.position.set(0, -0.05, 1.7); g.add(glass);
+
+        // Procedural pebble-rubber & axial-knurl bump maps
+        var rubCv = document.createElement('canvas'); rubCv.width = 64; rubCv.height = 64;
+        var rubCx = rubCv.getContext('2d');
+        rubCx.fillStyle = '#808080'; rubCx.fillRect(0, 0, 64, 64);
+        for (var ri = 0; ri < 420; ri++) {
+          var shade = (ri % 2 === 0) ? 215 : 45;
+          rubCx.fillStyle = 'rgb(' + shade + ',' + shade + ',' + shade + ')';
+          rubCx.fillRect((ri * 19) % 64, (ri * 37) % 64, 2, 2);
+        }
+        var rubBump = new THREE.CanvasTexture(rubCv);
+        rubBump.wrapS = rubBump.wrapT = THREE.RepeatWrapping;
+        rubBump.repeat.set(6, 6);
+
+        var knurlCv = document.createElement('canvas'); knurlCv.width = 256; knurlCv.height = 32;
+        var knurlCx = knurlCv.getContext('2d');
+        for (var kx = 0; kx < 256; kx += 4) {
+          knurlCx.fillStyle = (kx % 8 === 0) ? '#E2E8F0' : '#1E293B';
+          knurlCx.fillRect(kx, 0, 2, 32);
+        }
+        var knurlBump = new THREE.CanvasTexture(knurlCv);
+        knurlBump.wrapS = knurlBump.wrapT = THREE.RepeatWrapping;
+        knurlBump.repeat.set(3, 1);
+
+        var magMat = new THREE.MeshStandardMaterial({ color: 0x1D2229, roughness: 0.48, metalness: 0.42 });
+        var darkMetal = new THREE.MeshStandardMaterial({ color: 0x12161C, roughness: 0.36, metalness: 0.68 });
+        var chromeMat = new THREE.MeshStandardMaterial({ color: 0xD8E0EA, roughness: 0.2, metalness: 0.92 });
+        var rubberMat = new THREE.MeshStandardMaterial({ color: 0x101317, roughness: 0.86, metalness: 0.06, bumpMap: rubBump, bumpScale: 0.015 });
+        var ringRubMat = new THREE.MeshStandardMaterial({ color: 0x13171D, roughness: 0.82, metalness: 0.08, bumpMap: knurlBump, bumpScale: 0.022 });
+        var canonRedMat = new THREE.MeshStandardMaterial({ color: 0xDC2626, roughness: 0.22, metalness: 0.78 });
+
+        // Sculpted 5D Mark III Magnesium Chassis with curved pentaprism crown
+        var bodyShape = new THREE.Shape();
+        bodyShape.moveTo(-0.92, -0.66);
+        bodyShape.lineTo(0.92, -0.66);
+        bodyShape.quadraticCurveTo(1.02, -0.66, 1.02, -0.55);
+        bodyShape.lineTo(1.02, 0.35);
+        bodyShape.quadraticCurveTo(1.02, 0.48, 0.88, 0.50);
+        bodyShape.lineTo(0.49, 0.53);
+        bodyShape.bezierCurveTo(0.43, 0.84, 0.26, 0.93, 0.0, 0.93);
+        bodyShape.bezierCurveTo(-0.26, 0.93, -0.43, 0.84, -0.49, 0.54);
+        bodyShape.lineTo(-0.90, 0.51);
+        bodyShape.quadraticCurveTo(-1.02, 0.49, -1.02, 0.37);
+        bodyShape.lineTo(-1.02, -0.55);
+        bodyShape.quadraticCurveTo(-1.02, -0.66, -0.92, -0.66);
+
+        var bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
+          depth: 0.66, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.045, bevelSegments: 4, curveSegments: 20
+        });
+        bodyGeo.translate(0, 0, -0.37);
+        var chassis = new THREE.Mesh(bodyGeo, magMat);
+        g.add(chassis);
+
+        // Curved Pentaprism Forward Overhang
+        var prismShape = new THREE.Shape();
+        prismShape.moveTo(-0.42, 0.48);
+        prismShape.lineTo(0.42, 0.48);
+        prismShape.bezierCurveTo(0.39, 0.81, 0.24, 0.91, 0.0, 0.91);
+        prismShape.bezierCurveTo(-0.24, 0.91, -0.39, 0.81, -0.42, 0.48);
+        var prismGeo = new THREE.ExtrudeGeometry(prismShape, {
+          depth: 0.22, bevelEnabled: true, bevelThickness: 0.055, bevelSize: 0.035, bevelSegments: 4, curveSegments: 18
+        });
+        prismGeo.translate(0, 0, 0.22);
+        g.add(new THREE.Mesh(prismGeo, magMat));
+
+        // Baseplate tripod pad
+        var basePad = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.045, 0.72), rubberMat);
+        basePad.position.set(0, -0.71, -0.04);
+        g.add(basePad);
+
+        // Ergonomic Photographer's Right-Hand Rubber Grip (-x side, wraps front & rear thumb bolster)
+        var gripShape = new THREE.Shape();
+        gripShape.moveTo(-0.55, -0.28);
+        gripShape.quadraticCurveTo(-0.58, -0.42, -0.68, -0.56);
+        gripShape.bezierCurveTo(-0.76, -0.67, -0.96, -0.66, -1.04, -0.50);
+        gripShape.quadraticCurveTo(-1.09, -0.20, -1.08, 0.22);
+        gripShape.quadraticCurveTo(-1.07, 0.44, -0.92, 0.47);
+        gripShape.quadraticCurveTo(-0.72, 0.51, -0.64, 0.48);
+        gripShape.lineTo(-0.56, 0.42);
+        gripShape.lineTo(-0.55, -0.28);
+        var gripGeo = new THREE.ExtrudeGeometry(gripShape, {
+          depth: 0.96, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.03, bevelSegments: 4, curveSegments: 16
+        });
+        gripGeo.rotateX(-Math.PI / 2);
+        gripGeo.translate(0, -0.58, 0);
+        g.add(new THREE.Mesh(gripGeo, rubberMat));
+
+        // Left-front (+x) textured rubber panel + side port door ribs
+        var leftRubber = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.82, 0.07), rubberMat);
+        leftRubber.position.set(0.79, -0.14, 0.355);
+        g.add(leftRubber);
+        var portDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.72, 0.52), rubberMat);
+        portDoor.position.set(1.055, -0.12, -0.04);
+        g.add(portDoor);
+
+        // Angled Shutter Deck, Shutter Release Button & Main Command Dial
+        var shutterDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.23, 0.18, 22), magMat);
+        shutterDeck.rotation.x = 0.42;
+        shutterDeck.position.set(-0.82, 0.46, 0.43);
+        g.add(shutterDeck);
+
+        var shutterCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.115, 0.05, 20), darkMetal);
+        shutterCollar.rotation.x = 0.42;
+        shutterCollar.position.set(-0.82, 0.54, 0.47);
+        g.add(shutterCollar);
+
+        var shutterBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.05, 20), chromeMat);
+        shutterBtn.rotation.x = 0.42;
+        shutterBtn.position.set(-0.82, 0.565, 0.482);
+        g.add(shutterBtn);
+
+        var frontDial = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.042, 24), ringRubMat);
+        frontDial.rotation.z = Math.PI / 2;
+        frontDial.rotation.y = 0.2;
+        frontDial.position.set(-0.82, 0.55, 0.31);
+        g.add(frontDial);
+
+        // Canon Wordmark + EOS 5D Mark III Front Badges (CanvasTextures)
+        function makeBadgePlane(w, h, drawFn) {
+          var cv = document.createElement('canvas'); cv.width = 256; cv.height = 96;
+          drawFn(cv.getContext('2d'));
+          var tex = new THREE.CanvasTexture(cv);
+          var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+          m.userData.noWire = true;
+          return m;
+        }
+        var canonLogo = makeBadgePlane(0.46, 0.15, function (cx) {
+          cx.clearRect(0, 0, 256, 96);
+          cx.fillStyle = '#F8FAFC';
+          cx.font = 'bold 58px Georgia, serif';
+          cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.fillText('Canon', 128, 50);
+        });
+        canonLogo.position.set(0, 0.69, 0.534);
+        canonLogo.rotation.x = -0.14;
+        g.add(canonLogo);
+
+        var eosBadge = makeBadgePlane(0.42, 0.17, function (cx) {
+          cx.clearRect(0, 0, 256, 96);
+          cx.fillStyle = '#F8FAFC';
+          cx.font = 'bold 42px sans-serif';
+          cx.textAlign = 'left';
+          cx.fillText('EOS 5D', 12, 42);
+          cx.fillStyle = '#FBBF24';
+          cx.font = 'bold 29px sans-serif';
+          cx.fillText('Mark III', 14, 80);
+        });
+        eosBadge.position.set(0.79, -0.36, 0.402);
+        g.add(eosBadge);
+
+        // Front AF-assist lamp, Lens Release button & DOF preview button
+        var afLamp = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0xFCA5A5, roughness: 0.15, metalness: 0.5 }));
+        afLamp.rotation.x = Math.PI / 2; afLamp.position.set(-0.54, 0.28, 0.365); g.add(afLamp);
+        var relBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.06, 16), darkMetal);
+        relBtn.rotation.x = Math.PI / 2; relBtn.position.set(0.58, -0.05, 0.375); g.add(relBtn);
+        var dofBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.05, 14), darkMetal);
+        dofBtn.rotation.x = Math.PI / 2; dofBtn.position.set(-0.52, -0.34, 0.375); g.add(dofBtn);
+
+        // Top Pentaprism Stainless Steel Hot Shoe
+        var shoeBase = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.025, 0.32), chromeMat);
+        shoeBase.position.set(0, 0.975, -0.02); g.add(shoeBase);
+        [-0.135, 0.135].forEach(function (sx) {
+          var rail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.28), chromeMat);
+          rail.position.set(sx, 0.998, -0.02); g.add(rail);
+        });
+        var syncPin = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 12), chromeMat);
+        syncPin.position.set(0, 0.99, -0.01); g.add(syncPin);
+
+        // Top Right Status LCD + 4 Function Buttons (-x shoulder)
+        var topLcdCv = document.createElement('canvas'); topLcdCv.width = 256; topLcdCv.height = 128;
+        var topLcdCx = topLcdCv.getContext('2d');
+        var topLcdTex = new THREE.CanvasTexture(topLcdCv);
+        var topLcdBezel = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.26), darkMetal);
+        topLcdBezel.position.set(-0.72, 0.565, -0.05); g.add(topLcdBezel);
+        var topLcdMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.37, 0.21), new THREE.MeshBasicMaterial({ map: topLcdTex }));
+        topLcdMesh.rotation.x = -Math.PI / 2;
+        topLcdMesh.position.set(-0.72, 0.582, -0.05);
+        topLcdMesh.userData.noWire = true;
+        g.add(topLcdMesh);
+        for (var tb = 0; tb < 4; tb++) {
+          var tBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.028, 12), darkMetal);
+          tBtn.position.set(-0.87 + tb * 0.095, 0.575, 0.12);
+          g.add(tBtn);
+        }
+
+        // Top Left Locking Mode Dial + Power Switch (+x shoulder)
+        var modeCv = document.createElement('canvas'); modeCv.width = 128; modeCv.height = 128;
+        var mCx = modeCv.getContext('2d');
+        mCx.fillStyle = '#11161D'; mCx.fillRect(0, 0, 128, 128);
+        mCx.strokeStyle = '#64748B'; mCx.lineWidth = 3;
+        mCx.beginPath(); mCx.arc(64, 64, 56, 0, Math.PI * 2); mCx.stroke();
+        mCx.fillStyle = '#F8FAFC'; mCx.font = 'bold 15px monospace'; mCx.textAlign = 'center'; mCx.textBaseline = 'middle';
+        ['M', 'Av', 'Tv', 'P', 'B', 'C1', 'C2', 'C3'].forEach(function (lbl, idx) {
+          var a = (idx / 8) * Math.PI * 2;
+          mCx.fillText(lbl, 64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40);
+        });
+        mCx.fillStyle = '#10B981'; mCx.fillRect(102, 61, 14, 6);
+        var modeTex = new THREE.CanvasTexture(modeCv);
+
+        var modeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.23, 0.03, 24), darkMetal);
+        modeBase.position.set(0.75, 0.56, -0.03); g.add(modeBase);
+        var modeDial = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.195, 0.12, 28), [ringRubMat, new THREE.MeshBasicMaterial({ map: modeTex }), darkMetal]);
+        modeDial.position.set(0.75, 0.625, -0.03); g.add(modeDial);
+        var modeLockPin = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.04, 16), chromeMat);
+        modeLockPin.position.set(0.75, 0.695, -0.03); g.add(modeLockPin);
+
+        // Neck Strap Lugs
+        [-1.06, 1.06].forEach(function (lx) {
+          var lug = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.014, 8, 16), chromeMat);
+          lug.rotation.y = Math.PI / 2; lug.position.set(lx, 0.33, -0.02); g.add(lug);
+        });
+
+        // Rear Optical Viewfinder Eyecup, 3.2" Clear View II LCD, Joystick & Quick Control Wheel
+        var vfHood = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.30, 0.14), rubberMat);
+        vfHood.position.set(0, 0.68, -0.49); g.add(vfHood);
+        var vfGlass = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.18, 0.03), new THREE.MeshStandardMaterial({ color: 0x1E3A8A, metalness: 0.9, roughness: 0.08 }));
+        vfGlass.position.set(0, 0.68, -0.552); g.add(vfGlass);
+
+        // Start/Stop Live View button with red movie dot
+        var lvBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.04, 16), darkMetal);
+        lvBtn.rotation.x = Math.PI / 2; lvBtn.position.set(-0.33, 0.63, -0.455); g.add(lvBtn);
+        var lvDot = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.045, 10), canonRedMat);
+        lvDot.rotation.x = Math.PI / 2; lvDot.position.set(-0.33, 0.63, -0.458); g.add(lvDot);
+
+        var rearLcdCv = document.createElement('canvas'); rearLcdCv.width = 320; rearLcdCv.height = 220;
+        var rearLcdCx = rearLcdCv.getContext('2d');
+        var rearLcdTex = new THREE.CanvasTexture(rearLcdCv);
+
+        var rearBezel = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.80, 0.04), darkMetal);
+        rearBezel.position.set(0.14, -0.10, -0.452); g.add(rearBezel);
+        var rearScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 0.71), new THREE.MeshBasicMaterial({ map: rearLcdTex }));
+        rearScreen.rotation.y = Math.PI;
+        rearScreen.position.set(0.14, -0.10, -0.474);
+        rearScreen.userData.noWire = true;
+        g.add(rearScreen);
+
+        drawCamScreens = function (shotIdx, flashOn) {
+          // Top Status LCD (amber EL backlight when firing)
+          topLcdCx.fillStyle = flashOn ? '#F97316' : '#94A39E';
+          topLcdCx.fillRect(0, 0, 256, 128);
+          topLcdCx.strokeStyle = '#1E293B'; topLcdCx.lineWidth = 4;
+          topLcdCx.strokeRect(4, 4, 248, 120);
+          topLcdCx.fillStyle = '#0F172A';
+          topLcdCx.font = 'bold 34px monospace';
+          var speeds = ['1/800', '1/1000', '1/500', '1/1600'];
+          var spd = speeds[shotIdx % speeds.length];
+          topLcdCx.fillText(spd + '  F2.8', 16, 44);
+          topLcdCx.font = 'bold 24px monospace';
+          topLcdCx.fillText('ISO 100   [RAW]', 16, 80);
+          topLcdCx.fillRect(18, 98, 220, 6);
+          for (var tk = 0; tk <= 8; tk++) topLcdCx.fillRect(18 + tk * 27, 92, 3, 14);
+          topLcdTex.needsUpdate = true;
+
+          // Rear 3.2" Clear View II Q-Control / Capture Screen
+          rearLcdCx.fillStyle = flashOn ? '#E0F2FE' : '#0B101B';
+          rearLcdCx.fillRect(0, 0, 320, 220);
+          rearLcdCx.strokeStyle = '#334155'; rearLcdCx.lineWidth = 3;
+          rearLcdCx.strokeRect(6, 6, 308, 208);
+          rearLcdCx.fillStyle = flashOn ? '#0F172A' : '#F8FAFC';
+          rearLcdCx.fillRect(14, 14, 46, 34);
+          rearLcdCx.fillStyle = flashOn ? '#F8FAFC' : '#0B101B';
+          rearLcdCx.font = 'bold 24px sans-serif';
+          rearLcdCx.fillText('M', 26, 40);
+          rearLcdCx.fillStyle = flashOn ? '#0284C7' : '#38BDF8';
+          rearLcdCx.font = 'bold 26px monospace';
+          rearLcdCx.fillText(spd, 74, 40);
+          rearLcdCx.fillText('F2.8', 178, 40);
+          rearLcdCx.fillStyle = flashOn ? '#0F172A' : '#FBBF24';
+          rearLcdCx.font = 'bold 19px monospace';
+          rearLcdCx.fillText('ISO 100  AWB  ONE SHOT', 18, 78);
+          // Exposure level scale & electronic horizon
+          rearLcdCx.strokeStyle = flashOn ? '#0F172A' : '#94A3B8';
+          rearLcdCx.lineWidth = 2;
+          rearLcdCx.beginPath(); rearLcdCx.moveTo(30, 114); rearLcdCx.lineTo(290, 114); rearLcdCx.stroke();
+          for (var s = -3; s <= 3; s++) {
+            var tx = 160 + s * 38;
+            rearLcdCx.fillStyle = s === 0 ? '#10B981' : (flashOn ? '#0F172A' : '#CBD5E1');
+            rearLcdCx.fillRect(tx - 2, s === 0 ? 102 : 106, 4, s === 0 ? 24 : 16);
+          }
+          // Mini RGB Histogram & Frame Counter
+          var cols = ['#EF4444', '#10B981', '#38BDF8'];
+          cols.forEach(function (cl, ci) {
+            rearLcdCx.fillStyle = cl;
+            for (var bx = 0; bx < 16; bx++) {
+              var bh = 10 + ((bx * 7 + shotIdx * 5 + ci * 3) % 26);
+              rearLcdCx.fillRect(18 + bx * 9, 196 - bh, 6, bh);
+            }
+          });
+          rearLcdCx.fillStyle = flashOn ? '#0F172A' : '#E2E8F0';
+          rearLcdCx.font = 'bold 17px monospace';
+          rearLcdCx.fillText('CF1+SD [RAW+L]', 172, 166);
+          rearLcdCx.fillStyle = '#10B981';
+          rearLcdCx.fillText('IMG_' + (5301 + shotIdx) + '.CR2', 172, 192);
+          rearLcdTex.needsUpdate = true;
+        };
+        drawCamScreens(0, false);
+
+        // Rear Left Button Column (+x side: MENU, INFO, RATE, MAG, PLAY, ERASE)
+        for (var lb = 0; lb < 5; lb++) {
+          var lBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.035, 14), darkMetal);
+          lBtn.rotation.x = Math.PI / 2;
+          lBtn.position.set(0.86, 0.36 - lb * 0.165, -0.455);
+          g.add(lBtn);
+        }
+
+        // Rear Right Multi-Controller Joystick, AF-ON buttons & Signature Canon Quick Control Wheel (-x side)
+        var joyStick = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.06, 16), ringRubMat);
+        joyStick.rotation.x = Math.PI / 2; joyStick.position.set(-0.56, 0.20, -0.47); g.add(joyStick);
+        [-0.56, -0.70, -0.84].forEach(function (ax) {
+          var ab = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.035, 12), darkMetal);
+          ab.rotation.x = Math.PI / 2; ab.position.set(ax, 0.38, -0.46); g.add(ab);
+        });
+
+        var qWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.042, 28), darkMetal);
+        qWheel.rotation.x = Math.PI / 2; qWheel.position.set(-0.68, -0.19, -0.46); g.add(qWheel);
+        var qGroove = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.012, 8, 24), rubberMat);
+        qGroove.position.set(-0.68, -0.19, -0.483); g.add(qGroove);
+        var setBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.05, 16), magMat);
+        setBtn.rotation.x = Math.PI / 2; setBtn.position.set(-0.68, -0.19, -0.465); g.add(setBtn);
+
+        // Canon EF 24-70mm f/2.8L II USM Lens Assembly
+        var lensGroup = new THREE.Group();
+        lensGroup.position.set(0.02, -0.06, 0.37);
+        g.add(lensGroup);
+
+        // Satin Chrome EF Bayonet Mount + Red Index Dot
+        var efMount = new THREE.Mesh(new THREE.CylinderGeometry(0.57, 0.57, 0.075, 36), chromeMat);
+        efMount.rotation.x = Math.PI / 2; efMount.position.z = 0.035; lensGroup.add(efMount);
+        var efDot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), canonRedMat);
+        efDot.position.set(-0.34, 0.45, 0.072); lensGroup.add(efDot);
+
+        // CNC-Lathed Stepped EF 24-70mm f/2.8L II Barrel with recessed 82mm filter threads
+        var barrelPts = [
+          new THREE.Vector2(0.535, 0.07),
+          new THREE.Vector2(0.535, 0.16),
+          new THREE.Vector2(0.575, 0.22),
+          new THREE.Vector2(0.575, 0.84),
+          new THREE.Vector2(0.592, 0.88),
+          new THREE.Vector2(0.592, 1.18),
+          new THREE.Vector2(0.618, 1.23),
+          new THREE.Vector2(0.618, 1.45),
+          new THREE.Vector2(0.575, 1.45),
+          new THREE.Vector2(0.575, 1.41),
+          new THREE.Vector2(0.535, 1.41),
+          new THREE.Vector2(0.535, 1.37),
+          new THREE.Vector2(0.495, 1.35),
+          new THREE.Vector2(0.485, 1.28)
+        ];
+        var barrelMesh = new THREE.Mesh(new THREE.LatheGeometry(barrelPts, 40), darkMetal);
+        barrelMesh.rotation.x = Math.PI / 2;
+        lensGroup.add(barrelMesh);
+
+        // Knurled Rubber Zoom Ring & Focus Ring
+        var zoomRing = new THREE.Mesh(new THREE.CylinderGeometry(0.594, 0.594, 0.34, 40, 1, true), ringRubMat);
+        zoomRing.rotation.x = Math.PI / 2; zoomRing.position.z = 0.40; lensGroup.add(zoomRing);
+        var focusRing = new THREE.Mesh(new THREE.CylinderGeometry(0.606, 0.606, 0.25, 40, 1, true), ringRubMat);
+        focusRing.rotation.x = Math.PI / 2; focusRing.position.z = 1.02; lensGroup.add(focusRing);
+
+        // Iconic Canon L-Series Crimson Anodized Ring + Silver Ultrasonic Accent
+        var lRedRing = new THREE.Mesh(new THREE.CylinderGeometry(0.621, 0.621, 0.048, 40), canonRedMat);
+        lRedRing.rotation.x = Math.PI / 2; lRedRing.position.z = 1.245; lensGroup.add(lRedRing);
+        var usmRing = new THREE.Mesh(new THREE.CylinderGeometry(0.582, 0.582, 0.022, 36), chromeMat);
+        usmRing.rotation.x = Math.PI / 2; usmRing.position.z = 0.60; lensGroup.add(usmRing);
+
+        // Focus Distance Window (top of barrel) & AF/MF Switch Block (left of barrel)
+        var distWindow = makeBadgePlane(0.28, 0.12, function (cx) {
+          cx.fillStyle = '#090D14'; cx.fillRect(0, 0, 256, 96);
+          cx.strokeStyle = '#475569'; cx.lineWidth = 6; cx.strokeRect(3, 3, 250, 90);
+          cx.fillStyle = '#F8FAFC'; cx.font = 'bold 26px monospace'; cx.textAlign = 'center';
+          cx.fillText('0.38  1  3  ∞', 128, 42);
+          cx.fillStyle = '#EF4444'; cx.fillRect(124, 56, 8, 22);
+          cx.fillStyle = '#F59E0B'; cx.font = 'bold 20px monospace'; cx.fillText('24-70mm', 128, 84);
+        });
+        distWindow.rotation.x = -Math.PI / 2;
+        distWindow.position.set(0, 0.582, 0.73);
+        lensGroup.add(distWindow);
+
+        var afSwitch = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, 0.20), magMat);
+        afSwitch.position.set(0.565, 0.06, 0.72); lensGroup.add(afSwitch);
+        var afSlider = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.07, 0.06), chromeMat);
+        afSlider.position.set(0.568, 0.10, 0.72); lensGroup.add(afSlider);
+
+        // Internal Matte Optical Baffle, 8-Blade Octagonal Aperture Iris & Multi-Coated Convex Glass
+        var innerBack = new THREE.Mesh(new THREE.CircleGeometry(0.49, 32), new THREE.MeshBasicMaterial({ color: 0x05080F }));
+        innerBack.position.z = 1.29; lensGroup.add(innerBack);
+
+        var irisMesh = new THREE.Mesh(
+          new THREE.RingGeometry(0.21, 0.49, 8),
+          new THREE.MeshStandardMaterial({ color: 0x1A212D, roughness: 0.45, metalness: 0.65, side: THREE.DoubleSide })
+        );
+        irisMesh.position.z = 1.31;
+        lensGroup.add(irisMesh);
+
+        // Inner emerald/magenta multi-coating reflection element + curved front convex spherical glass
+        var innerLens = new THREE.Mesh(
+          new THREE.SphereGeometry(0.62, 28, 16, 0, Math.PI * 2, 0, 0.52),
+          new THREE.MeshStandardMaterial({ color: 0x0D9488, emissive: 0x042F2E, emissiveIntensity: 0.35, metalness: 0.85, roughness: 0.06, transparent: true, opacity: 0.55 })
+        );
+        innerLens.rotation.x = Math.PI / 2;
+        innerLens.position.z = 0.79;
+        lensGroup.add(innerLens);
+
+        var frontGlass = new THREE.Mesh(
+          new THREE.SphereGeometry(0.84, 32, 20, 0, Math.PI * 2, 0, 0.62),
+          new THREE.MeshStandardMaterial({ color: 0x38BDF8, emissive: 0x0C4A6E, emissiveIntensity: 0.22, metalness: 0.92, roughness: 0.04, transparent: true, opacity: 0.48 })
+        );
+        frontGlass.rotation.x = Math.PI / 2;
+        frontGlass.position.z = 0.69;
+        lensGroup.add(frontGlass);
+
+        g.position.y = 0.12;
+        g.userData.shutterBtn = shutterBtn;
+        g.userData.iris = irisMesh;
         models.camera = g;
       })();
 
-      // 5. Classical Guitar
+      // 5. Bouncing 2022 Volkswagen Polo (Mk6 Facelift Hatchback in VW Reef Blue Metallic)
       (function () {
         var g = new THREE.Group();
-        var spruce = new THREE.MeshStandardMaterial({ color: 0xD99B52, roughness: 0.45 });
-        var mahog = new THREE.MeshStandardMaterial({ color: 0x5C3317, roughness: 0.55 });
-        var lower = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.38, 24), spruce);
-        lower.rotation.x = Math.PI / 2; lower.position.y = -0.55; g.add(lower);
-        var upper = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.38, 24), spruce);
-        upper.rotation.x = Math.PI / 2; upper.position.y = 0.25; g.add(upper);
-        var hole = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.4, 20), new THREE.MeshBasicMaterial({ color: 0x1A110B }));
-        hole.rotation.x = Math.PI / 2; hole.position.set(0, 0.1, 0.02); g.add(hole);
-        var neck = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.7, 0.12), mahog);
-        neck.position.set(0, 1.45, 0.12); g.add(neck);
-        var head = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.52, 0.1), mahog);
-        head.position.set(0, 2.45, 0.1); g.add(head);
-        var strMat = new THREE.MeshBasicMaterial({ color: 0xE2E8F0 });
-        for (var i = -2.5; i <= 2.5; i++) {
-          var st = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 2.7, 6), strMat);
-          st.position.set(i * 0.04, 0.85, 0.21); g.add(st);
+        var chassis = new THREE.Group();
+        var wheelsGroup = new THREE.Group();
+        g.add(chassis);
+        g.add(wheelsGroup);
+
+        // Automotive Materials (VW Reef Blue Metallic Clearcoat + Gloss Black IQ.LIGHT Trim + Smoked Glass)
+        var paintMat = new THREE.MeshStandardMaterial({ color: 0x1D63DC, roughness: 0.24, metalness: 0.56 });
+        var glossBlack = new THREE.MeshStandardMaterial({ color: 0x0D1117, roughness: 0.20, metalness: 0.48 });
+        var satinTrim = new THREE.MeshStandardMaterial({ color: 0x181F2A, roughness: 0.60, metalness: 0.28 });
+        var glassMat = new THREE.MeshStandardMaterial({ color: 0x102036, roughness: 0.06, metalness: 0.88 });
+        var chromeMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.16, metalness: 0.92 });
+        var tireMat = new THREE.MeshStandardMaterial({ color: 0x15181E, roughness: 0.84, metalness: 0.08 });
+        var caliperMat = new THREE.MeshStandardMaterial({ color: 0xDC2626, roughness: 0.32, metalness: 0.55 });
+
+        var drlMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: 0xE0F2FE, emissiveIntensity: 1.05, roughness: 0.12 });
+        var tailLedMat = new THREE.MeshStandardMaterial({ color: 0xEF4444, emissive: 0xDC2626, emissiveIntensity: 0.95, roughness: 0.18 });
+        var blinkerMat = new THREE.MeshStandardMaterial({ color: 0x92400E, emissive: 0xF59E0B, emissiveIntensity: 0.0, roughness: 0.25 });
+
+        // Machined Studio Dyno / Showroom Stage Plinth (grounds tires cleanly above bottom UI pill)
+        var plinth = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.94, 2.06, 0.25, 48),
+          new THREE.MeshStandardMaterial({ color: 0x111722, roughness: 0.68, metalness: 0.42 })
+        );
+        plinth.position.y = -1.20;
+        g.add(plinth);
+        var plinthRim = new THREE.Mesh(
+          new THREE.TorusGeometry(1.94, 0.015, 8, 48),
+          new THREE.MeshStandardMaterial({ color: 0x38BDF8, roughness: 0.3, metalness: 0.7 })
+        );
+        plinthRim.rotation.x = Math.PI / 2;
+        plinthRim.position.y = -1.075;
+        g.add(plinthRim);
+
+        // Multi-step extrusion + 3D compound-curved plan-view automotive sculpting
+        function extrudeProfile(shape, width, bevT, bevS) {
+          var geo = new THREE.ExtrudeGeometry(shape, {
+            depth: width, steps: 14, bevelEnabled: true, bevelThickness: bevT, bevelSize: bevS, bevelSegments: 5, curveSegments: 22
+          });
+          geo.translate(0, 0, -width / 2);
+          geo.rotateY(Math.PI / 2);
+          return geo;
         }
-        g.position.y = -0.35;
-        models.guitar = g;
+
+        // Lower Body & Fenders (exact Mk6 Facelift 4074 x 1751 mm proportions + concentric wheel arches)
+        var lowerShape = new THREE.Shape();
+        lowerShape.moveTo(-1.66, -0.895);
+        lowerShape.absarc(-1.10, -0.79, 0.355, Math.PI + 0.30, -0.30, true);
+        lowerShape.lineTo(0.741, -0.895);
+        lowerShape.absarc(1.08, -0.79, 0.355, Math.PI + 0.30, -0.30, true);
+        lowerShape.lineTo(1.66, -0.86);
+        lowerShape.quadraticCurveTo(1.72, -0.84, 1.72, -0.52);
+        lowerShape.lineTo(1.64, -0.39);
+        lowerShape.lineTo(1.54, -0.14);
+        lowerShape.lineTo(-0.74, -0.21);
+        lowerShape.bezierCurveTo(-1.12, -0.24, -1.46, -0.30, -1.68, -0.41);
+        lowerShape.quadraticCurveTo(-1.74, -0.47, -1.73, -0.64);
+        lowerShape.quadraticCurveTo(-1.73, -0.86, -1.66, -0.895);
+
+        var lowerGeo = extrudeProfile(lowerShape, 1.36, 0.07, 0.04);
+        var lPos = lowerGeo.attributes.position;
+        for (var li = 0; li < lPos.count; li++) {
+          var vx = lPos.getX(li), vy = lPos.getY(li), vz = lPos.getZ(li);
+          var nx = Math.min(1, Math.abs(vx) / 0.75);
+          // Smooth plan-view wrap on front nose & rear bumper corners + subtle hood crown
+          if (vz > 1.05) vz -= Math.pow(nx, 2.0) * 0.145 * Math.min(1, (vz - 1.05) / 0.72);
+          if (vz < -1.10) vz += Math.pow(nx, 2.0) * 0.105 * Math.min(1, (-1.10 - vz) / 0.66);
+          if (vy > -0.44 && vz > 0.65) vy += (1 - nx * nx) * 0.024;
+          lPos.setXYZ(li, vx, vy, vz);
+        }
+        lowerGeo.computeVertexNormals();
+        chassis.add(new THREE.Mesh(lowerGeo, paintMat));
+
+        // Dark Underbody Chassis Pan & Wheel-Well Liners (blocks see-through inside wheel arches)
+        var underPan = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.34, 3.04), satinTrim);
+        underPan.position.set(0, -0.69, -0.02);
+        chassis.add(underPan);
+
+        // Tapered Greenhouse Cabin + Integrated 2022 Roof-Edge Rear Spoiler
+        var cabinShape = new THREE.Shape();
+        cabinShape.moveTo(-0.80, -0.22);
+        cabinShape.lineTo(1.53, -0.16);
+        cabinShape.lineTo(1.24, 0.16);
+        cabinShape.lineTo(1.32, 0.175);
+        cabinShape.lineTo(1.30, 0.20);
+        cabinShape.lineTo(1.14, 0.19);
+        cabinShape.bezierCurveTo(0.76, 0.235, 0.15, 0.245, -0.20, 0.205);
+        cabinShape.lineTo(-0.78, -0.18);
+        cabinShape.lineTo(-0.80, -0.22);
+
+        var cabinGeo = extrudeProfile(cabinShape, 1.06, 0.09, 0.04);
+        var cPos = cabinGeo.attributes.position;
+        for (var ci = 0; ci < cPos.count; ci++) {
+          var cx0 = cPos.getX(ci), cy0 = cPos.getY(ci), cz0 = cPos.getZ(ci);
+          var cnx = Math.min(1, Math.abs(cx0) / 0.62);
+          if (cy0 > 0.12) cy0 += (1 - cnx * cnx) * 0.022;
+          if (cz0 > 0.25) cz0 -= Math.pow(cnx, 2.0) * 0.065 * Math.min(1, (cz0 - 0.25) / 0.60);
+          if (cz0 < -1.15) cz0 += Math.pow(cnx, 2.0) * 0.06 * Math.min(1, (-1.15 - cz0) / 0.45);
+          cPos.setXYZ(ci, cx0, cy0, cz0);
+        }
+        cabinGeo.computeVertexNormals();
+        chassis.add(new THREE.Mesh(cabinGeo, paintMat));
+
+        // Gloss-Black Trailing Roof Spoiler Lip & Shark-Fin Antenna
+        var spoilerLip = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.032, 0.13), glossBlack);
+        spoilerLip.position.set(0, 0.232, -1.28);
+        spoilerLip.rotation.x = -0.08;
+        chassis.add(spoilerLip);
+
+        var chmsl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.018, 0.03), tailLedMat);
+        chmsl.position.set(0, 0.214, -1.345);
+        chassis.add(chmsl);
+
+        var sharkFin = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.11, 4), glossBlack);
+        sharkFin.rotation.y = Math.PI / 4;
+        sharkFin.rotation.x = -0.35;
+        sharkFin.position.set(0, 0.30, -0.94);
+        chassis.add(sharkFin);
+
+        // Flush Raked Front Windshield + Dual Wipers
+        var windshield = new THREE.Mesh(new THREE.BoxGeometry(1.00, 0.64, 0.025), glassMat);
+        windshield.position.set(0, 0.036, 0.515);
+        windshield.rotation.x = -Math.atan2(0.58, 0.385);
+        chassis.add(windshield);
+        [-0.22, 0.18].forEach(function (wx) {
+          var wiper = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.016, 0.02), glossBlack);
+          wiper.position.set(wx, -0.135, 0.795);
+          wiper.rotation.z = 0.08;
+          chassis.add(wiper);
+        });
+
+        // Flush Rear Heated Tailgate Glass + Rear Wiper
+        var rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.41, 0.025), glassMat);
+        rearGlass.position.set(0, 0.04, -1.432);
+        rearGlass.rotation.x = Math.atan2(0.30, 0.32);
+        chassis.add(rearGlass);
+        var rearWiper = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.015, 0.02), glossBlack);
+        rearWiper.position.set(0.12, -0.09, -1.60);
+        rearWiper.rotation.z = -0.06;
+        chassis.add(rearWiper);
+
+        // 5-Door Polo Side Window DLO Graphic (with Gloss-Black B-Pillar & Polo C-Pillar Kick)
+        var winShape = new THREE.Shape();
+        winShape.moveTo(-0.58, -0.13);
+        winShape.lineTo(1.13, -0.085);
+        winShape.lineTo(1.21, 0.02);
+        winShape.lineTo(1.02, 0.155);
+        winShape.bezierCurveTo(0.66, 0.19, 0.14, 0.195, -0.15, 0.16);
+        winShape.lineTo(-0.58, -0.13);
+        var sideWinGeo = new THREE.ExtrudeGeometry(winShape, { depth: 0.016, bevelEnabled: false, curveSegments: 16 });
+        sideWinGeo.rotateY(Math.PI / 2);
+
+        [-1, 1].forEach(function (side) {
+          var sw = new THREE.Mesh(sideWinGeo, glassMat);
+          sw.position.x = side * (side > 0 ? 0.614 : 0.630);
+          chassis.add(sw);
+
+          // Gloss-black B-pillar divider
+          var bPillar = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.30, 0.085), glossBlack);
+          bPillar.position.set(side * 0.623, 0.035, -0.14);
+          bPillar.rotation.x = -0.08;
+          chassis.add(bPillar);
+
+          // Polo Tornado Shoulder Character Crease & Lower Rocker Skirt Blade
+          var crease = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.024, 2.42), paintMat);
+          crease.position.set(side * 0.752, -0.27, -0.10);
+          crease.rotation.x = -0.028;
+          chassis.add(crease);
+
+          var skirt = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.045, 1.42), satinTrim);
+          skirt.position.set(side * 0.742, -0.88, 0.01);
+          chassis.add(skirt);
+
+          // Front & Rear 5-Door Pull Handles
+          [0.04, -0.64].forEach(function (hz) {
+            var hdl = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.032, 0.15), paintMat);
+            hdl.position.set(side * 0.758, -0.25, hz);
+            chassis.add(hdl);
+          });
+
+          // Sculpted Wing Mirrors with LED Turn-Signal Repeater Strip
+          var mirStalk = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.035, 0.06), glossBlack);
+          mirStalk.position.set(side * 0.70, -0.14, 0.54);
+          chassis.add(mirStalk);
+          var mirCap = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.095, 0.15), paintMat);
+          mirCap.position.set(side * 0.785, -0.11, 0.52);
+          mirCap.rotation.y = side * -0.18;
+          chassis.add(mirCap);
+          var mirLed = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.018, 0.02), blinkerMat);
+          mirLed.position.set(side * 0.79, -0.11, 0.595);
+          mirLed.rotation.y = side * -0.18;
+          chassis.add(mirLed);
+        });
+
+        // CanvasTextures for VW Emblem, Turkish 06 License Plate & Honeycomb Grille
+        function makeCarTex(w, h, fn) {
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          fn(cv.getContext('2d'), w, h);
+          return new THREE.CanvasTexture(cv);
+        }
+        var vwBadgeTex = makeCarTex(128, 128, function (cx) {
+          cx.fillStyle = '#0B0F17';
+          cx.beginPath(); cx.arc(64, 64, 60, 0, Math.PI * 2); cx.fill();
+          cx.strokeStyle = '#F8FAFC'; cx.lineWidth = 7;
+          cx.beginPath(); cx.arc(64, 64, 54, 0, Math.PI * 2); cx.stroke();
+          cx.lineWidth = 6.5; cx.lineCap = 'round'; cx.lineJoin = 'round';
+          // Top V
+          cx.beginPath(); cx.moveTo(40, 24); cx.lineTo(64, 64); cx.lineTo(88, 24); cx.stroke();
+          // Bottom W
+          cx.beginPath(); cx.moveTo(26, 42); cx.lineTo(48, 98); cx.lineTo(64, 68); cx.lineTo(80, 98); cx.lineTo(102, 42); cx.stroke();
+        });
+
+        var plateTex = makeCarTex(256, 64, function (cx) {
+          cx.fillStyle = '#F8FAFC'; cx.fillRect(0, 0, 256, 64);
+          cx.fillStyle = '#1D4ED8'; cx.fillRect(0, 0, 34, 64);
+          cx.strokeStyle = '#0F172A'; cx.lineWidth = 5; cx.strokeRect(2, 2, 252, 60);
+          cx.fillStyle = '#FFFFFF'; cx.font = 'bold 16px sans-serif'; cx.textAlign = 'center';
+          cx.fillText('TR', 17, 50);
+          cx.fillStyle = '#0F172A'; cx.font = 'bold 34px monospace';
+          cx.fillText('06 BB 2022', 146, 44);
+        });
+
+        var honeyTex = makeCarTex(128, 64, function (cx) {
+          cx.fillStyle = '#090C12'; cx.fillRect(0, 0, 128, 64);
+          cx.strokeStyle = '#263040'; cx.lineWidth = 2;
+          for (var hy = 0; hy < 64; hy += 10) {
+            for (var hx = 0; hx < 128; hx += 12) {
+              cx.strokeRect(hx + ((hy / 10) % 2) * 6, hy, 10, 8);
+            }
+          }
+        });
+
+        // 2022 Facelift Front Fascia: Upper Grille, Full-Width IQ.LIGHT LED Bar & Matrix Headlights
+        [-1, 1].forEach(function (side) {
+          var gSeg = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.082, 0.05), glossBlack);
+          gSeg.position.set(side * 0.21, -0.455, 1.725);
+          gSeg.rotation.y = side * 0.11;
+          chassis.add(gSeg);
+
+          var ledBar = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.020, 0.052), drlMat);
+          ledBar.position.set(side * 0.23, -0.482, 1.729);
+          ledBar.rotation.y = side * 0.11;
+          chassis.add(ledBar);
+        });
+
+        var frontBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.074, 0.074, 0.032, 24), [chromeMat, new THREE.MeshBasicMaterial({ map: vwBadgeTex }), chromeMat]);
+        frontBadge.rotation.x = Math.PI / 2;
+        frontBadge.position.set(0, -0.455, 1.755);
+        chassis.add(frontBadge);
+
+        // Left & Right IQ.LIGHT Matrix LED Headlight Clusters (following curved front corners)
+        [-1, 1].forEach(function (side) {
+          var hlGroup = new THREE.Group();
+          hlGroup.position.set(side * 0.53, -0.445, 1.662);
+          hlGroup.rotation.y = side * 0.28;
+          chassis.add(hlGroup);
+
+          var hlHousing = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.115, 0.08), glossBlack);
+          hlGroup.add(hlHousing);
+          [-0.06, 0.06].forEach(function (px) {
+            var proj = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.05, 14), drlMat);
+            proj.rotation.x = Math.PI / 2; proj.position.set(px, 0.008, 0.026);
+            hlGroup.add(proj);
+          });
+          var drlBottom = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.020, 0.052), drlMat);
+          drlBottom.position.set(0, -0.042, 0.026); hlGroup.add(drlBottom);
+          var drlSide = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.075, 0.052), drlMat);
+          drlSide.position.set(side * 0.118, -0.012, 0.026); hlGroup.add(drlSide);
+          var fBlink = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.017, 0.054), blinkerMat);
+          fBlink.position.set(side * 0.06, 0.042, 0.026); hlGroup.add(fBlink);
+        });
+
+        // 2022 Facelift Wide Lower Bumper Honeycomb Intake, Fog LEDs & Front TR 06 Plate
+        var lowerIntake = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.165, 0.05), new THREE.MeshStandardMaterial({ map: honeyTex, roughness: 0.7 }));
+        lowerIntake.position.set(0, -0.75, 1.732);
+        chassis.add(lowerIntake);
+
+        [-1, 1].forEach(function (side) {
+          var fog = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.026, 0.05), drlMat);
+          fog.position.set(side * 0.44, -0.70, 1.712);
+          fog.rotation.y = side * 0.22;
+          chassis.add(fog);
+        });
+
+        var frontPlate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.115, 0.028), new THREE.MeshBasicMaterial({ map: plateTex }));
+        frontPlate.position.set(0, -0.60, 1.772);
+        frontPlate.userData.noWire = true;
+        chassis.add(frontPlate);
+
+        // 2022 Facelift Rear End: Two-Piece Split LED Taillights, VW + POLO Badge & Diffuser
+        [-1, 1].forEach(function (side) {
+          var tlOuter = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.135, 0.075), tailLedMat);
+          tlOuter.position.set(side * 0.55, -0.32, -1.642);
+          tlOuter.rotation.y = side * -0.24;
+          chassis.add(tlOuter);
+
+          var tlBlink = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.024, 0.08), blinkerMat);
+          tlBlink.position.set(side * 0.55, -0.33, -1.645);
+          tlBlink.rotation.y = side * -0.24;
+          chassis.add(tlBlink);
+
+          var tlInner = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.075, 0.05), tailLedMat);
+          tlInner.position.set(side * 0.33, -0.305, -1.672);
+          tlInner.rotation.y = side * -0.08;
+          chassis.add(tlInner);
+        });
+
+        var rearBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.025, 24), [chromeMat, new THREE.MeshBasicMaterial({ map: vwBadgeTex }), chromeMat]);
+        rearBadge.rotation.x = -Math.PI / 2;
+        rearBadge.position.set(0, -0.28, -1.685);
+        chassis.add(rearBadge);
+
+        var poloScriptTex = makeCarTex(256, 64, function (cx) {
+          cx.clearRect(0, 0, 256, 64);
+          cx.fillStyle = '#F8FAFC'; cx.font = 'bold 34px sans-serif'; cx.textAlign = 'center';
+          cx.fillText('P  O  L  O', 128, 44);
+        });
+        var poloScript = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.08), new THREE.MeshBasicMaterial({ map: poloScriptTex, transparent: true }));
+        poloScript.rotation.y = Math.PI;
+        poloScript.position.set(0, -0.375, -1.688);
+        poloScript.userData.noWire = true;
+        chassis.add(poloScript);
+
+        var rearDiffuser = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.14, 0.06), satinTrim);
+        rearDiffuser.position.set(0, -0.79, -1.718);
+        chassis.add(rearDiffuser);
+
+        [-0.42, 0.42].forEach(function (ex) {
+          var exh = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.055, 0.07), chromeMat);
+          exh.position.set(ex, -0.81, -1.725);
+          chassis.add(exh);
+          var refl = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.02, 0.065), tailLedMat);
+          refl.position.set(ex, -0.71, -1.725);
+          chassis.add(refl);
+        });
+
+        var rearPlate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.115, 0.025), new THREE.MeshBasicMaterial({ map: plateTex }));
+        rearPlate.position.set(0, -0.60, -1.755);
+        rearPlate.userData.noWire = true;
+        chassis.add(rearPlate);
+
+        // 4 Multi-Spoke Bi-Tone Diamond-Cut 17" Alloy Wheels + Brake Discs & Red Calipers
+        var wheelSpinners = [];
+        var wheelMounts = [];
+        var wheelCoords = [
+          { x: -0.67, z: 1.10, side: -1 },
+          { x:  0.67, z: 1.10, side:  1 },
+          { x: -0.67, z: -1.08, side: -1 },
+          { x:  0.67, z: -1.08, side:  1 }
+        ];
+        wheelCoords.forEach(function (wc) {
+          var mount = new THREE.Group();
+          mount.position.set(wc.x, -0.79, wc.z);
+          wheelsGroup.add(mount);
+          wheelMounts.push(mount);
+
+          // Non-spinning brake rotor & red sport caliper
+          var rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.03, 20), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.85, roughness: 0.35 }));
+          rotor.rotation.z = Math.PI / 2;
+          rotor.position.x = wc.side * 0.02;
+          mount.add(rotor);
+
+          var caliper = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.11, 0.085), caliperMat);
+          caliper.position.set(wc.side * 0.03, 0.05, -0.10);
+          mount.add(caliper);
+
+          // Spinning tire + bi-tone 5-twin-spoke alloy wheel
+          var spinner = new THREE.Group();
+          mount.add(spinner);
+          wheelSpinners.push(spinner);
+
+          var tread = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.20, 28), tireMat);
+          tread.rotation.z = Math.PI / 2;
+          spinner.add(tread);
+
+          [-0.085, 0.085].forEach(function (sx) {
+            var wall = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.04, 10, 28), tireMat);
+            wall.rotation.y = Math.PI / 2;
+            wall.position.x = sx;
+            spinner.add(wall);
+          });
+
+          var barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.185, 24), glossBlack);
+          barrel.rotation.z = Math.PI / 2;
+          spinner.add(barrel);
+
+          var outerRim = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.015, 8, 28), chromeMat);
+          outerRim.rotation.y = Math.PI / 2;
+          outerRim.position.x = wc.side * 0.092;
+          spinner.add(outerRim);
+
+          for (var sp = 0; sp < 5; sp++) {
+            var baseA = (sp / 5) * Math.PI * 2;
+            [-0.14, 0.14].forEach(function (offA) {
+              var a = baseA + offA;
+              var spoke = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.175, 0.024), chromeMat);
+              spoke.position.set(wc.side * 0.088, Math.cos(a) * 0.105, Math.sin(a) * 0.105);
+              spoke.rotation.x = -a;
+              spinner.add(spoke);
+            });
+          }
+
+          var hubCap = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.025, 16), [chromeMat, new THREE.MeshBasicMaterial({ map: vwBadgeTex }), new THREE.MeshBasicMaterial({ map: vwBadgeTex })]);
+          hubCap.rotation.z = Math.PI / 2;
+          hubCap.position.x = wc.side * 0.092;
+          spinner.add(hubCap);
+        });
+
+        g.position.y = 0.24;
+        g.userData.chassis = chassis;
+        g.userData.wheelSpinners = wheelSpinners;
+        g.userData.wheelMounts = wheelMounts;
+        g.userData.drlMat = drlMat;
+        g.userData.blinkerMat = blinkerMat;
+        models.polo = g;
       })();
 
       // 6. Planetary Gears
@@ -2877,13 +3690,20 @@
         models.coffee = g;
       })();
 
+      var HUD_NAMES = {
+        endmill: 'END MILL', mcu: 'AVIONICS MCU', aircraft: 'JET',
+        camera: 'EOS 5D MK III', polo: '2022 VW POLO',
+        gears: 'PLANETARY GEARS', burger: '3D BURGER', coffee: '3D COFFEE'
+      };
+
       function selectModel(key) {
         if (!models[key]) return;
         activeBenchKey = key;
+        bFlash.intensity = 0;
         while (modelRoot.children.length) modelRoot.remove(modelRoot.children[0]);
         modelRoot.add(models[key]);
         applyWireframe();
-        document.getElementById('bench-hud-name').textContent = key.toUpperCase();
+        document.getElementById('bench-hud-name').textContent = HUD_NAMES[key] || key.toUpperCase();
         var info = I18N[lang].models[key];
         document.getElementById('bench-title').textContent = info.title;
         document.getElementById('bench-desc').textContent = info.desc;
@@ -2920,8 +3740,13 @@
           if (activeBenchKey === 'endmill') { state.revTimer = 2.5; SFX.click(); }
           else if (activeBenchKey === 'mcu') { state.oledIdx++; drawOLED(state.oledIdx); SFX.click(); }
           else if (activeBenchKey === 'aircraft') { state.rollT = 1.0; SFX.win(); triggerATCRadar(); unlockEgg('atc'); }
-          else if (activeBenchKey === 'camera') { state.flashT = 0.45; SFX.shutter(); }
-          else if (activeBenchKey === 'guitar') { state.strumT = 0.6; SFX.chord(); }
+          else if (activeBenchKey === 'camera') {
+            state.flashT = 0.5;
+            state.shotIdx++;
+            if (drawCamScreens) drawCamScreens(state.shotIdx, true);
+            SFX.shutter();
+          }
+          else if (activeBenchKey === 'polo') { state.poloHopT = 1.55; SFX.horn(); }
           else if (activeBenchKey === 'gears') { state.gearTurbo = !state.gearTurbo; state.gearDir *= -1; SFX.click(); }
           else if (activeBenchKey === 'burger') { state.burgerOpen = !state.burgerOpen; SFX.click(); }
           else if (activeBenchKey === 'coffee') { state.coffeeBoost = 2.5; SFX.click(); }
@@ -2962,11 +3787,66 @@
           state.rollT = Math.max(0, state.rollT - dt * 1.2);
           models.aircraft.rotation.z = (1 - state.rollT) * Math.PI * 2;
         } else if (activeBenchKey === 'camera') {
-          if (state.flashT > 0) { state.flashT -= dt; bFlash.intensity = state.flashT * 14; }
-          else bFlash.intensity = 0;
-        } else if (activeBenchKey === 'guitar' && state.strumT > 0) {
-          state.strumT = Math.max(0, state.strumT - dt);
-          models.guitar.rotation.z = Math.sin(state.strumT * 45) * 0.08 * state.strumT;
+          var camUd = models.camera.userData;
+          if (state.flashT > 0) {
+            var prevFlash = state.flashT;
+            state.flashT = Math.max(0, state.flashT - dt);
+            bFlash.intensity = Math.pow(state.flashT / 0.5, 1.8) * 9.5;
+            var press = Math.sin(Math.min(1, (0.5 - state.flashT) / 0.16) * Math.PI);
+            camUd.shutterBtn.position.y = 0.565 - Math.max(0, press) * 0.022;
+            var stopDown = 1 - Math.max(0, press) * 0.18;
+            camUd.iris.scale.set(stopDown, stopDown, 1);
+            models.camera.position.y = 0.12 + Math.sin((0.5 - state.flashT) * 28) * 0.012 * state.flashT;
+            if (prevFlash > 0.24 && state.flashT <= 0.24 && drawCamScreens) drawCamScreens(state.shotIdx, false);
+          } else {
+            bFlash.intensity = 0;
+            camUd.shutterBtn.position.y = 0.565;
+            camUd.iris.scale.set(1, 1, 1);
+            models.camera.position.y = 0.12;
+          }
+        } else if (activeBenchKey === 'polo') {
+          var pUd = models.polo.userData;
+          var hopActive = state.poloHopT > 0;
+          state.poloPhase += dt * (hopActive ? 11.5 : 7.0);
+          state.poloWheelRot += dt * (hopActive ? 11.0 : 5.2);
+
+          // Continuous rhythmic suspension bounce (front/rear phase lag creates realistic pitch + heave)
+          var frontSusp = Math.sin(state.poloPhase) * 0.068;
+          var rearSusp = Math.sin(state.poloPhase - 0.72) * 0.068;
+          var heave = (frontSusp + rearSusp) * 0.5 + 0.04;
+          var pitch = (rearSusp - frontSusp) * 0.42;
+          var roll = Math.sin(state.poloPhase * 0.5) * 0.024;
+          var wheelLift = 0;
+
+          // Tap-triggered Hydraulic Jump + High-Beam Flash & Hazard Blinkers
+          if (hopActive) {
+            state.poloHopT = Math.max(0, state.poloHopT - dt);
+            var prog = 1 - (state.poloHopT / 1.55);
+            var decay = Math.pow(1 - prog, 1.35);
+            var hopWave = Math.abs(Math.sin(prog * Math.PI * 3.0)) * decay;
+            heave += hopWave * 0.42;
+            pitch -= Math.sin(prog * Math.PI * 6.0) * decay * 0.11;
+            wheelLift = Math.max(0, hopWave - 0.10) * 0.28;
+
+            var blinkOn = Math.sin(prog * Math.PI * 10) > 0;
+            pUd.blinkerMat.emissiveIntensity = blinkOn ? 1.8 : 0.05;
+            pUd.drlMat.emissiveIntensity = 0.95 + decay * 1.4;
+            bFlash.intensity = blinkOn ? decay * 2.8 : 0;
+          } else {
+            pUd.blinkerMat.emissiveIntensity = 0.0;
+            pUd.drlMat.emissiveIntensity = 0.95;
+            bFlash.intensity = 0;
+          }
+
+          pUd.chassis.position.y = heave;
+          pUd.chassis.rotation.x = pitch;
+          pUd.chassis.rotation.z = roll;
+          pUd.wheelMounts.forEach(function (wm, wi) {
+            wm.position.y = -0.79 + wheelLift * (wi < 2 ? 1.08 : 0.88);
+          });
+          pUd.wheelSpinners.forEach(function (ws) {
+            ws.rotation.x = state.poloWheelRot;
+          });
         } else if (activeBenchKey === 'gears') {
           var spd = (state.gearTurbo ? 3.8 : 1.1) * state.gearDir;
           models.gears.userData.sun.rotation.y += dt * spd * 2.2;
