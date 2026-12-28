@@ -1,0 +1,9 @@
+{
+  "install": "(sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true) && (command -v wrangler >/dev/null 2>&1 || npm install -g --no-audit --no-fund --allow-scripts=esbuild,workerd wrangler) && wrangler --version",
+  "terminals": [
+    {
+      "name": "Dev Server",
+      "command": "wrangler dev --port 8787"
+    }
+  ]
+}
