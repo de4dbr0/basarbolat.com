@@ -1499,7 +1499,7 @@
           mcu: { title: 'Avionics MCU Board', desc: 'Custom embedded flight-sim & CNC controller board with live telemetry OLED and gold pin headers.', act: 'Tap 3D model → Cycle G1000 ALT / HDG / CNC DRO' },
           aircraft: { title: 'Swept-Wing Jet', desc: 'Twin-engine swept-wing jet celebrating aviation, aerodynamics, and flight simulation.', act: 'Tap 3D model → 360° Barrel Roll + Ankara ATC Radar' },
           camera: { title: 'Canon EOS 5D Mark III', desc: 'Full-frame magnesium-alloy DSLR with curved pentaprism, top status LCD, Quick Control wheel, and EF 24-70mm f/2.8L II USM lens.', act: 'Tap 3D model → Fire Mirror-Slap Shutter & Studio Strobe' },
-          polo: { title: '2022 Volkswagen Polo', desc: 'Facelifted Mk6 5-door hatchback bouncing on active coilovers — IQ.LIGHT LED lightbar, two-piece LED taillights, and 06 Ankara plates.', act: 'Tap 3D model → Hydraulic Jump + Dual-Tone Horn & High-Beams' },
+          polo: { title: '2022 Volkswagen Polo Impression', desc: 'Pure White facelifted Mk6 5-door hatchback bouncing on active suspension — silver 15" hubcaps, split LED taillights, and 06 Ankara plates.', act: 'Tap 3D model → Hydraulic Jump + Dual-Tone Horn & High-Beams' },
           gears: { title: 'Planetary Gearset', desc: 'Sun, 3 meshing planets, and outer ring gear machined with involute tooth geometry.', act: 'Tap 3D model → Toggle Turbo / Reverse Drive' },
           burger: { title: 'Exploding 3D Burger', desc: 'Toasted sesame brioche, crisp lettuce, melted cheddar, seared smash patty, and tomato.', act: 'Tap 3D model → Explode / Reassemble Layers' },
           coffee: { title: 'Steaming 3D Coffee', desc: 'Ceramic specialty mug with glossy espresso crema and rising 3D steam puffs.', act: 'Tap 3D model → Swirl Crema & Boost Steam' }
@@ -1549,7 +1549,7 @@
           mcu: { title: 'Aviyonik MCU Kartı', desc: 'Canlı telemetri OLED ekranlı özel uçuş simülatörü ve CNC kontrol kartı.', act: '3D modele dokun → G1000 ALT / HDG / CNC DRO' },
           aircraft: { title: 'Ok Kanatlı Jet', desc: 'Havacılık, aerodinamik ve uçuş simülasyonu tutkusu için çift motorlu jet.', act: '3D modele dokun → 360° Tono + Ankara ATC Radarı' },
           camera: { title: 'Canon EOS 5D Mark III', desc: 'Kavisli pentaprizma, üst durum LCD\'si, arka hızlı kontrol tekeri ve EF 24-70mm f/2.8L II kırmızı halkalı lensiyle tam kare magnezyum DSLR.', act: '3D modele dokun → Ayna Sesi, Deklanşör & Stüdyo Flaşı' },
-          polo: { title: '2022 Volkswagen Polo', desc: 'Aktif süspansiyonda zıplayan makyajlı Mk6 hatchback — IQ.LIGHT LED ışık şeridi, çift parçalı LED stoplar ve 06 Ankara plakasıyla.', act: '3D modele dokun → Hidrolik Zıplama + Çift Ton Korna & Selektör' },
+          polo: { title: '2022 Volkswagen Polo Impression', desc: 'Aktif süspansiyonda zıplayan Saf Beyaz makyajlı Mk6 hatchback — 15" gümüş jant kapakları, çift parçalı LED stoplar ve 06 Ankara plakasıyla.', act: '3D modele dokun → Hidrolik Zıplama + Çift Ton Korna & Selektör' },
           gears: { title: 'Planet Dişli Seti', desc: 'Güneş, 3 planet ve dış çember dişliden oluşan mekanik redüktör.', act: '3D modele dokun → Turbo / Ters Yön' },
           burger: { title: 'Katmanlı 3D Burger', desc: 'Susamlı brioche, marul, erimiş cheddar, mühürlü smash köfte ve domates.', act: '3D modele dokun → Katmanları Patlat / Birleştir' },
           coffee: { title: 'Buharlı 3D Kahve', desc: 'Parlak espresso kremalı seramik kupa ve yükselen 3D buharlar.', act: '3D modele dokun → Kremayı Çalkala & Buhar' }
@@ -3189,7 +3189,7 @@
         models.camera = g;
       })();
 
-      // 5. Bouncing 2022 Volkswagen Polo (Mk6 Facelift Hatchback in VW Reef Blue Metallic)
+      // 5. Bouncing 2022 Volkswagen Polo Impression (Mk6 Facelift Hatchback in Pure White w/ Silver Hubcaps)
       (function () {
         var g = new THREE.Group();
         var chassis = new THREE.Group();
@@ -3197,16 +3197,17 @@
         g.add(chassis);
         g.add(wheelsGroup);
 
-        // Automotive Materials (VW Reef Blue Metallic Clearcoat + Gloss Black IQ.LIGHT Trim + Smoked Glass)
-        var paintMat = new THREE.MeshStandardMaterial({ color: 0x1D63DC, roughness: 0.24, metalness: 0.56 });
-        var glossBlack = new THREE.MeshStandardMaterial({ color: 0x0D1117, roughness: 0.20, metalness: 0.48 });
-        var satinTrim = new THREE.MeshStandardMaterial({ color: 0x181F2A, roughness: 0.60, metalness: 0.28 });
+        // Automotive Materials (VW Pure White / Saf Beyaz + Gloss/Satin Black Impression Trim + Silver Hubcaps)
+        var paintMat = new THREE.MeshStandardMaterial({ color: 0xE6EBF2, roughness: 0.28, metalness: 0.16 });
+        var glossBlack = new THREE.MeshStandardMaterial({ color: 0x0D1117, roughness: 0.22, metalness: 0.45 });
+        var satinTrim = new THREE.MeshStandardMaterial({ color: 0x1A202B, roughness: 0.64, metalness: 0.22 });
         var glassMat = new THREE.MeshStandardMaterial({ color: 0x102036, roughness: 0.06, metalness: 0.88 });
-        var chromeMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.16, metalness: 0.92 });
-        var tireMat = new THREE.MeshStandardMaterial({ color: 0x15181E, roughness: 0.84, metalness: 0.08 });
-        var caliperMat = new THREE.MeshStandardMaterial({ color: 0xDC2626, roughness: 0.32, metalness: 0.55 });
+        var chromeMat = new THREE.MeshStandardMaterial({ color: 0xDCE3EC, roughness: 0.18, metalness: 0.90 });
+        var hubcapSilver = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.30, metalness: 0.62 });
+        var steelBlack = new THREE.MeshStandardMaterial({ color: 0x11151C, roughness: 0.72, metalness: 0.32 });
+        var tireMat = new THREE.MeshStandardMaterial({ color: 0x15181E, roughness: 0.86, metalness: 0.06 });
 
-        var drlMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: 0xE0F2FE, emissiveIntensity: 1.05, roughness: 0.12 });
+        var drlMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: 0xE0F2FE, emissiveIntensity: 1.0, roughness: 0.12 });
         var tailLedMat = new THREE.MeshStandardMaterial({ color: 0xEF4444, emissive: 0xDC2626, emissiveIntensity: 0.95, roughness: 0.18 });
         var blinkerMat = new THREE.MeshStandardMaterial({ color: 0x92400E, emissive: 0xF59E0B, emissiveIntensity: 0.0, roughness: 0.25 });
 
@@ -3294,7 +3295,7 @@
         cabinGeo.computeVertexNormals();
         chassis.add(new THREE.Mesh(cabinGeo, paintMat));
 
-        // Gloss-Black Trailing Roof Spoiler Lip & Shark-Fin Antenna
+        // Gloss-Black Trailing Roof Spoiler Lip & Roof Antenna
         var spoilerLip = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.032, 0.13), glossBlack);
         spoilerLip.position.set(0, 0.232, -1.28);
         spoilerLip.rotation.x = -0.08;
@@ -3310,29 +3311,47 @@
         sharkFin.position.set(0, 0.30, -0.94);
         chassis.add(sharkFin);
 
-        // Flush Raked Front Windshield + Dual Wipers
-        var windshield = new THREE.Mesh(new THREE.BoxGeometry(1.00, 0.64, 0.025), glassMat);
-        windshield.position.set(0, 0.036, 0.515);
+        // Curved Flush Raked Front Windshield (matches cabin plan-view wrap) + Dual Wipers
+        var wsGeo = new THREE.BoxGeometry(0.96, 0.60, 0.026, 12, 4, 1);
+        var wsPos = wsGeo.attributes.position;
+        for (var wi = 0; wi < wsPos.count; wi++) {
+          var wx0 = wsPos.getX(wi), wy0 = wsPos.getY(wi), wz0 = wsPos.getZ(wi);
+          var wnx = Math.min(1, Math.abs(wx0) / 0.52);
+          wz0 -= wnx * wnx * 0.048;
+          wsPos.setXYZ(wi, wx0, wy0, wz0);
+        }
+        wsGeo.computeVertexNormals();
+        var windshield = new THREE.Mesh(wsGeo, glassMat);
+        windshield.position.set(0, 0.058, 0.542);
         windshield.rotation.x = -Math.atan2(0.58, 0.385);
         chassis.add(windshield);
         [-0.22, 0.18].forEach(function (wx) {
           var wiper = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.016, 0.02), glossBlack);
-          wiper.position.set(wx, -0.135, 0.795);
+          wiper.position.set(wx, -0.132, 0.805);
           wiper.rotation.z = 0.08;
           chassis.add(wiper);
         });
 
-        // Flush Rear Heated Tailgate Glass + Rear Wiper
-        var rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.41, 0.025), glassMat);
-        rearGlass.position.set(0, 0.04, -1.432);
+        // Curved Flush Rear Heated Tailgate Glass + Rear Wiper
+        var rgGeo = new THREE.BoxGeometry(0.92, 0.39, 0.026, 10, 4, 1);
+        var rgPos = rgGeo.attributes.position;
+        for (var rgi = 0; rgi < rgPos.count; rgi++) {
+          var rx0 = rgPos.getX(rgi), ry0 = rgPos.getY(rgi), rz0 = rgPos.getZ(rgi);
+          var rnx = Math.min(1, Math.abs(rx0) / 0.50);
+          rz0 += rnx * rnx * 0.036;
+          rgPos.setXYZ(rgi, rx0, ry0, rz0);
+        }
+        rgGeo.computeVertexNormals();
+        var rearGlass = new THREE.Mesh(rgGeo, glassMat);
+        rearGlass.position.set(0, 0.052, -1.452);
         rearGlass.rotation.x = Math.atan2(0.30, 0.32);
         chassis.add(rearGlass);
         var rearWiper = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.015, 0.02), glossBlack);
-        rearWiper.position.set(0.12, -0.09, -1.60);
+        rearWiper.position.set(0.12, -0.085, -1.612);
         rearWiper.rotation.z = -0.06;
         chassis.add(rearWiper);
 
-        // 5-Door Polo Side Window DLO Graphic (with Gloss-Black B-Pillar & Polo C-Pillar Kick)
+        // 5-Door Polo Side Window DLO Graphic (with Matte-Black B-Pillar & Polo C-Pillar Kick)
         var winShape = new THREE.Shape();
         winShape.moveTo(-0.58, -0.13);
         winShape.lineTo(1.13, -0.085);
@@ -3348,7 +3367,7 @@
           sw.position.x = side * (side > 0 ? 0.614 : 0.630);
           chassis.add(sw);
 
-          // Gloss-black B-pillar divider
+          // Black B-pillar divider & subtle door shutlines for crisp white panel definition
           var bPillar = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.30, 0.085), glossBlack);
           bPillar.position.set(side * 0.623, 0.035, -0.14);
           bPillar.rotation.x = -0.08;
@@ -3371,7 +3390,7 @@
             chassis.add(hdl);
           });
 
-          // Sculpted Wing Mirrors with LED Turn-Signal Repeater Strip
+          // Body-Colored Wing Mirrors with LED Turn-Signal Repeater Strip
           var mirStalk = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.035, 0.06), glossBlack);
           mirStalk.position.set(side * 0.70, -0.14, 0.54);
           chassis.add(mirStalk);
@@ -3385,7 +3404,7 @@
           chassis.add(mirLed);
         });
 
-        // CanvasTextures for VW Emblem, Turkish 06 License Plate & Honeycomb Grille
+        // CanvasTextures for Upright VW Emblem, Turkish 06 License Plate & Lower Grille
         function makeCarTex(w, h, fn) {
           var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
           fn(cv.getContext('2d'), w, h);
@@ -3397,11 +3416,26 @@
           cx.strokeStyle = '#F8FAFC'; cx.lineWidth = 7;
           cx.beginPath(); cx.arc(64, 64, 54, 0, Math.PI * 2); cx.stroke();
           cx.lineWidth = 6.5; cx.lineCap = 'round'; cx.lineJoin = 'round';
-          // Top V
+          // Top V (upright)
           cx.beginPath(); cx.moveTo(40, 24); cx.lineTo(64, 64); cx.lineTo(88, 24); cx.stroke();
-          // Bottom W
+          // Bottom W (upright)
           cx.beginPath(); cx.moveTo(26, 42); cx.lineTo(48, 98); cx.lineTo(64, 68); cx.lineTo(80, 98); cx.lineTo(102, 42); cx.stroke();
         });
+        var vwFaceMat = new THREE.MeshBasicMaterial({ map: vwBadgeTex });
+
+        // Helper for guaranteed upright VW badge (chrome cylinder bezel + CircleGeometry decal)
+        function makeVWBadge(radius, depth, facing) {
+          var bg = new THREE.Group();
+          var rim = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, depth, 24), chromeMat);
+          rim.rotation.x = Math.PI / 2;
+          bg.add(rim);
+          var face = new THREE.Mesh(new THREE.CircleGeometry(radius * 0.94, 28), vwFaceMat);
+          face.position.z = facing > 0 ? (depth * 0.5 + 0.002) : -(depth * 0.5 + 0.002);
+          if (facing < 0) face.rotation.y = Math.PI;
+          face.userData.noWire = true;
+          bg.add(face);
+          return bg;
+        }
 
         var plateTex = makeCarTex(256, 64, function (cx) {
           cx.fillStyle = '#F8FAFC'; cx.fillRect(0, 0, 256, 64);
@@ -3423,25 +3457,24 @@
           }
         });
 
-        // 2022 Facelift Front Fascia: Upper Grille, Full-Width IQ.LIGHT LED Bar & Matrix Headlights
+        // 2022 Polo Impression Front Fascia: Gloss-Black Upper Grille, Slim Chrome Strip & Upright VW Emblem
         [-1, 1].forEach(function (side) {
           var gSeg = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.082, 0.05), glossBlack);
           gSeg.position.set(side * 0.21, -0.455, 1.725);
           gSeg.rotation.y = side * 0.11;
           chassis.add(gSeg);
 
-          var ledBar = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.020, 0.052), drlMat);
-          ledBar.position.set(side * 0.23, -0.482, 1.729);
-          ledBar.rotation.y = side * 0.11;
-          chassis.add(ledBar);
+          var chromeStrip = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.014, 0.052), chromeMat);
+          chromeStrip.position.set(side * 0.23, -0.482, 1.729);
+          chromeStrip.rotation.y = side * 0.11;
+          chassis.add(chromeStrip);
         });
 
-        var frontBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.074, 0.074, 0.032, 24), [chromeMat, new THREE.MeshBasicMaterial({ map: vwBadgeTex }), chromeMat]);
-        frontBadge.rotation.x = Math.PI / 2;
+        var frontBadge = makeVWBadge(0.074, 0.030, 1);
         frontBadge.position.set(0, -0.455, 1.755);
         chassis.add(frontBadge);
 
-        // Left & Right IQ.LIGHT Matrix LED Headlight Clusters (following curved front corners)
+        // Left & Right 2022 Impression LED Headlights (clean L-shaped white LED DRLs)
         [-1, 1].forEach(function (side) {
           var hlGroup = new THREE.Group();
           hlGroup.position.set(side * 0.53, -0.445, 1.662);
@@ -3455,24 +3488,24 @@
             proj.rotation.x = Math.PI / 2; proj.position.set(px, 0.008, 0.026);
             hlGroup.add(proj);
           });
-          var drlBottom = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.020, 0.052), drlMat);
+          var drlBottom = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.018, 0.052), drlMat);
           drlBottom.position.set(0, -0.042, 0.026); hlGroup.add(drlBottom);
-          var drlSide = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.075, 0.052), drlMat);
+          var drlSide = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.072, 0.052), drlMat);
           drlSide.position.set(side * 0.118, -0.012, 0.026); hlGroup.add(drlSide);
           var fBlink = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.017, 0.054), blinkerMat);
           fBlink.position.set(side * 0.06, 0.042, 0.026); hlGroup.add(fBlink);
         });
 
-        // 2022 Facelift Wide Lower Bumper Honeycomb Intake, Fog LEDs & Front TR 06 Plate
-        var lowerIntake = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.165, 0.05), new THREE.MeshStandardMaterial({ map: honeyTex, roughness: 0.7 }));
+        // 2022 Polo Impression Lower Bumper Intake (clean black horizontal slat grille & side trims, no fogs)
+        var lowerIntake = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.165, 0.05), new THREE.MeshStandardMaterial({ map: honeyTex, roughness: 0.72 }));
         lowerIntake.position.set(0, -0.75, 1.732);
         chassis.add(lowerIntake);
 
         [-1, 1].forEach(function (side) {
-          var fog = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.026, 0.05), drlMat);
-          fog.position.set(side * 0.44, -0.70, 1.712);
-          fog.rotation.y = side * 0.22;
-          chassis.add(fog);
+          var sideTrim = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.075, 0.045), satinTrim);
+          sideTrim.position.set(side * 0.45, -0.72, 1.708);
+          sideTrim.rotation.y = side * 0.22;
+          chassis.add(sideTrim);
         });
 
         var frontPlate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.115, 0.028), new THREE.MeshBasicMaterial({ map: plateTex }));
@@ -3480,7 +3513,7 @@
         frontPlate.userData.noWire = true;
         chassis.add(frontPlate);
 
-        // 2022 Facelift Rear End: Two-Piece Split LED Taillights, VW + POLO Badge & Diffuser
+        // 2022 Facelift Rear End: Two-Piece Split LED Taillights, Upright VW + Dark-Chrome POLO Badge & Clean Valance
         [-1, 1].forEach(function (side) {
           var tlOuter = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.135, 0.075), tailLedMat);
           tlOuter.position.set(side * 0.55, -0.32, -1.642);
@@ -3498,15 +3531,16 @@
           chassis.add(tlInner);
         });
 
-        var rearBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.025, 24), [chromeMat, new THREE.MeshBasicMaterial({ map: vwBadgeTex }), chromeMat]);
-        rearBadge.rotation.x = -Math.PI / 2;
+        var rearBadge = makeVWBadge(0.062, 0.025, -1);
         rearBadge.position.set(0, -0.28, -1.685);
         chassis.add(rearBadge);
 
         var poloScriptTex = makeCarTex(256, 64, function (cx) {
           cx.clearRect(0, 0, 256, 64);
-          cx.fillStyle = '#F8FAFC'; cx.font = 'bold 34px sans-serif'; cx.textAlign = 'center';
-          cx.fillText('P  O  L  O', 128, 44);
+          cx.fillStyle = '#1E293B'; cx.font = 'bold 34px sans-serif'; cx.textAlign = 'center';
+          cx.fillText('P  O  L  O', 128, 45);
+          cx.fillStyle = '#94A3B8';
+          cx.fillText('P  O  L  O', 127, 43);
         });
         var poloScript = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.08), new THREE.MeshBasicMaterial({ map: poloScriptTex, transparent: true }));
         poloScript.rotation.y = Math.PI;
@@ -3514,15 +3548,13 @@
         poloScript.userData.noWire = true;
         chassis.add(poloScript);
 
+        // Clean Impression Satin-Black Rear Lower Valance (with red reflectors, no chrome fake exhausts)
         var rearDiffuser = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.14, 0.06), satinTrim);
         rearDiffuser.position.set(0, -0.79, -1.718);
         chassis.add(rearDiffuser);
 
         [-0.42, 0.42].forEach(function (ex) {
-          var exh = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.055, 0.07), chromeMat);
-          exh.position.set(ex, -0.81, -1.725);
-          chassis.add(exh);
-          var refl = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.02, 0.065), tailLedMat);
+          var refl = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.022, 0.065), tailLedMat);
           refl.position.set(ex, -0.71, -1.725);
           chassis.add(refl);
         });
@@ -3532,7 +3564,7 @@
         rearPlate.userData.noWire = true;
         chassis.add(rearPlate);
 
-        // 4 Multi-Spoke Bi-Tone Diamond-Cut 17" Alloy Wheels + Brake Discs & Red Calipers
+        // 4 Impression 15" Steel Wheels with Sculpted Silver Full Hubcaps + Upright VW Center Caps
         var wheelSpinners = [];
         var wheelMounts = [];
         var wheelCoords = [
@@ -3547,56 +3579,63 @@
           wheelsGroup.add(mount);
           wheelMounts.push(mount);
 
-          // Non-spinning brake rotor & red sport caliper
-          var rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.03, 20), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.85, roughness: 0.35 }));
-          rotor.rotation.z = Math.PI / 2;
-          rotor.position.x = wc.side * 0.02;
-          mount.add(rotor);
-
-          var caliper = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.11, 0.085), caliperMat);
-          caliper.position.set(wc.side * 0.03, 0.05, -0.10);
-          mount.add(caliper);
-
-          // Spinning tire + bi-tone 5-twin-spoke alloy wheel
+          // Spinning 15" tire + black steel wheel + sculpted silver VW Impression hubcap
           var spinner = new THREE.Group();
           mount.add(spinner);
           wheelSpinners.push(spinner);
 
-          var tread = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.20, 28), tireMat);
+          // Slightly meatier 15" tire sidewall
+          var tread = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.195, 28), tireMat);
           tread.rotation.z = Math.PI / 2;
           spinner.add(tread);
 
-          [-0.085, 0.085].forEach(function (sx) {
-            var wall = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.04, 10, 28), tireMat);
+          [-0.082, 0.082].forEach(function (sx) {
+            var wall = new THREE.Mesh(new THREE.TorusGeometry(0.222, 0.048, 10, 28), tireMat);
             wall.rotation.y = Math.PI / 2;
             wall.position.x = sx;
             spinner.add(wall);
           });
 
-          var barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.185, 24), glossBlack);
-          barrel.rotation.z = Math.PI / 2;
-          spinner.add(barrel);
+          // Black steel wheel drum behind the silver hubcap
+          var steelDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.185, 0.18, 24), steelBlack);
+          steelDrum.rotation.z = Math.PI / 2;
+          spinner.add(steelDrum);
 
-          var outerRim = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.015, 8, 28), chromeMat);
-          outerRim.rotation.y = Math.PI / 2;
-          outerRim.position.x = wc.side * 0.092;
-          spinner.add(outerRim);
+          // Silver full hubcap outer lip & dished center bowl
+          var capOuterRing = new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.022, 10, 28), hubcapSilver);
+          capOuterRing.rotation.y = Math.PI / 2;
+          capOuterRing.position.x = wc.side * 0.090;
+          spinner.add(capOuterRing);
 
-          for (var sp = 0; sp < 5; sp++) {
-            var baseA = (sp / 5) * Math.PI * 2;
-            [-0.14, 0.14].forEach(function (offA) {
-              var a = baseA + offA;
-              var spoke = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.175, 0.024), chromeMat);
-              spoke.position.set(wc.side * 0.088, Math.cos(a) * 0.105, Math.sin(a) * 0.105);
-              spoke.rotation.x = -a;
-              spinner.add(spoke);
-            });
+          var capCenterDish = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.098, 0.022, 24), hubcapSilver);
+          capCenterDish.rotation.z = Math.PI / 2;
+          capCenterDish.position.x = wc.side * 0.092;
+          spinner.add(capCenterDish);
+
+          // 8 sculpted wide silver hubcap spokes framing dark steel ventilation cutouts
+          for (var sp = 0; sp < 8; sp++) {
+            var a = (sp / 8) * Math.PI * 2;
+            var rib = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.125, 0.042), hubcapSilver);
+            rib.position.set(wc.side * 0.093, Math.cos(a) * 0.122, Math.sin(a) * 0.122);
+            rib.rotation.x = -a;
+            spinner.add(rib);
           }
 
-          var hubCap = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.025, 16), [chromeMat, new THREE.MeshBasicMaterial({ map: vwBadgeTex }), new THREE.MeshBasicMaterial({ map: vwBadgeTex })]);
-          hubCap.rotation.z = Math.PI / 2;
-          hubCap.position.x = wc.side * 0.092;
-          spinner.add(hubCap);
+          // 5 recessed lug-nut dimples around the silver center bowl
+          for (var ln = 0; ln < 5; ln++) {
+            var la = (ln / 5) * Math.PI * 2;
+            var lug = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.014, 10), satinTrim);
+            lug.rotation.z = Math.PI / 2;
+            lug.position.set(wc.side * 0.100, Math.cos(la) * 0.066, Math.sin(la) * 0.066);
+            spinner.add(lug);
+          }
+
+          // VW center emblem on the silver hubcap (CircleGeometry facing outward)
+          var hubFace = new THREE.Mesh(new THREE.CircleGeometry(0.042, 20), vwFaceMat);
+          hubFace.position.x = wc.side * 0.105;
+          hubFace.rotation.y = wc.side > 0 ? (Math.PI / 2) : (-Math.PI / 2);
+          hubFace.userData.noWire = true;
+          spinner.add(hubFace);
         });
 
         g.position.y = 0.24;
